@@ -3,6 +3,7 @@
 // limit předplatného, rozjíždí ji jen uživatel). Stav ukládá do podklady-soukrome/pamatky/fronta.json, výpis běhu do <slug>/beh.log.
 import child_process from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TAJNE = 'Read(**/.env*),Read(**/.dev.vars*),Read(~/.ssh/**),Read(~/.aws/**),Read(~/.claude/**),Read(~/.config/**),Read(~/.netrc),Read(~/.git-credentials),Read(~/.npmrc),Read(~/.docker/**),Read(~/.kube/**),Read(~/Library/**)';
 export const NASTROJE = ['claude', 'grok'];
@@ -61,7 +62,9 @@ function nastrojUdalosti(e) {
   return null;
 }
 
-const MODELAR_VYCHOZI = `Jsi modelář vlastních modelů památek v projektu izomapa. Než začneš, přečti si celé pamatky/ZADANI_MODELARE.md, pamatky/README.md, pamatky/_kit.js a pamatky/_ukazka.js. Měníš jen pamatky/<slug>.js a podklady-soukrome/pamatky/<slug>/model.md. Nikdy neschvaluj a nezapisuj rozhodnuti.json. Nic necommituj, nenasazuj, nepushuj.`;
+const MODELAR_VYCHOZI = `Jsi modelář vlastních modelů památek v projektu izomapa. Než začneš, přečti si celé pamatky/ZADANI_MODELARE.md, pamatky/README.md, pamatky/_kit.js a pamatky/_ukazka.js. Měníš jen pamatky/<slug>.js a podklady-soukrome/pamatky/<slug>/model.md. Nikdy neschvaluj a nezapisuj rozhodnuti.json. Nic necommituj, nenasazuj, nepushuj. Výpočty a skripty dělej přes .venv/bin/python, ne přes holé python3 a ne přes node --input-type=module -e. Node používej jen na pamatky/nahled.mjs.`;
+// pokyny Groka ber z checkoutu, ze kterého běží dashboard; IZO_ROOT může být jiný checkout s daty
+const KOREN_KODU = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // grok --agent v headless režimu session nespustí; pokyny modeláře jdou do promptu a --rules
 export function pokynyModelare(root) {
@@ -70,6 +73,11 @@ export function pokynyModelare(root) {
     if (t) return t;
   } catch { /* soubor chybí: výchozí pokyny */ }
   return MODELAR_VYCHOZI;
+}
+
+function pokynyGroka(root) {
+  const soubor = path.join(KOREN_KODU, '.claude/agents/modelar.md');
+  return fs.existsSync(soubor) ? pokynyModelare(KOREN_KODU) : pokynyModelare(root);
 }
 
 // jedna událost stream-json z claude -p nebo grok -p → krátký popis činnosti pro dashboard (null = nic k ukázání)
@@ -214,7 +222,7 @@ export class Fronta {
 
   prompt(x, grok = false) {
     const d = path.join(this.D, x.slug), md = path.join(d, 'model.md');
-    return [grok && pokynyModelare(this.root),
+    return [grok && pokynyGroka(this.root),
       `Jsi modelář Dashboard. Stavba: ${x.slug}.`,
       'Postupuj podle pamatky/ZADANI_MODELARE.md, ale jen pro tuhle jednu stavbu: zámek ve frontě ani _hotovo.txt neřeš, frontu řídí dashboard.',
       `Měníš jen pamatky/${x.slug}.js a podklady-soukrome/pamatky/${x.slug}/model.md. Snímky před/po udělá dashboard sám.`,
@@ -231,7 +239,7 @@ export class Fronta {
       // headless Grok se neptá: potřebuje širší python, náhled a web, jinak příkaz jen zamítne
       const allow = [...soubory, 'Bash(node pamatky/nahled.mjs *)', `Bash(${this.py} *)`, `Bash(${this.py}:*)`, 'WebFetch', 'WebSearch'];
       const deny = [...TAJNE.split(','), 'Bash(git *)', 'Bash(rm *)', 'Bash(curl *)', 'Bash(wget *)'];
-      return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyModelare(this.root), '--permission-mode', 'dontAsk',
+      return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyGroka(this.root), '--permission-mode', 'dontAsk',
         ...allow.flatMap((pravidlo) => ['--allow', pravidlo]), ...deny.flatMap((pravidlo) => ['--deny', pravidlo]),
         '--model', modelGroka(this.model), '--output-format', 'stream-json']];
     }
