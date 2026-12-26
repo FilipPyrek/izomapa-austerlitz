@@ -1,3 +1,18 @@
+# Izometrické Slavkovsko
+
+Tato mapa je fork izomapy pro Slavkov u Brna a okolí. Původní návod izomapy zůstává níže.
+
+Autobusy IDS JMK v mapě jezdí podle jízdního řádu. Vlaky nejezdí: oficiální GTFS KORDIS nemá tvary tras.
+
+Zdroje navíc oproti původní mapě:
+
+- Jízdní řády autobusů: [GTFS KORDIS JMK](https://kordis-jmk.cz/gtfs/gtfs.zip), dopravce [IDS JMK](https://www.idsjmk.cz/)
+- Hustota aut: [Celostátní sčítání dopravy ŘSD 2025](https://www.rsd.cz/silnice-a-dalnice/scitani-dopravy), soubor [V2_CSD_2025_20260826.xlsx](https://www.rsd.cz/documents/38144/3734982/V2_CSD_2025_20260826.xlsx/5a2163ce-1bcc-6264-8251-98e4dd34a9ec?t=1788264442427)
+- Živé sypače a pluhy: [mapa údržby ŘSD](https://udrzba.rsd.cz/), API `https://udrzba.rsd.cz/data/api/v1.0/GPSMapsAPI/`
+- Barvy střech a rákosí pro volavky: [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer)
+- Železniční přejezdy: [OpenStreetMap](https://www.openstreetmap.org/copyright) přes Overpass
+- Počasí a vítr: [Open-Meteo](https://open-meteo.com/)
+
 # izomapa
 
 Izometrická pixel-art mapa českého města z otevřených dat, ve stylu SimCity 2000. Celé město s budovami, výškami

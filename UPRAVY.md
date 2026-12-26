@@ -15,3 +15,4 @@ Tento soubor zapisuje větší změny oproti upstreamu https://github.com/adamkl
 - 2026-12-26: Zapnulo se počasí a vítr z Open-Meteo, živé sypače ŘSD, autobusy IDS JMK z oficiálního GTFS KORDIS a hustota aut ze sčítání ŘSD 2025 pro Jihomoravský kraj. Vlaky zůstaly vypnuté: GTFS nemá tvary tras.
 - 2026-12-26: Zapnuly se doplňky Rallye, Najdeš to?, ptáci, rybáři, pole a sport. Volavky mají rákosí z ortofota. Železniční přejezdy jsou z OpenStreetMap.
 - 2026-12-26: Barvy střech jsou z ortofota ČÚZK a tvary střech z DMP OK a DMR 5G. Dlaždice se kvůli tomu překreslily. Vánoční strom, stáda a zapsané příběhy míst zatím v mapě nejsou.
+- 2026-12-26: Na začátek `README.md` přibyla sekce „Izometrické Slavkovsko“ se zdroji tohoto forku. Původní text izomapy zůstal pod ní. `CLAUDE.md` říká, že tato sekce má při mergi zůstat nahoře. Popis mapy už netvrdí, že mapa nemá živý provoz: jezdí autobusy IDS JMK.

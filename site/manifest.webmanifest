@@ -1,7 +1,7 @@
 {
  "name": "Izometrické Slavkovsko",
  "short_name": "Slavkov u Brna a okolí",
- "description": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.",
+ "description": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Jezdí autobusy IDS JMK podle jízdního řádu.",
  "lang": "cs",
  "start_url": "./",
  "scope": "./",
