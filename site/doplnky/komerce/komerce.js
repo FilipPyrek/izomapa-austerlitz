@@ -122,6 +122,16 @@
         const s = document.createElement('a'); s.target = '_blank'; s.rel = 'noopener';
         s.href = `https://mapy.cz/letecka?x=${lon.toFixed(6)}&y=${lat.toFixed(6)}&z=19`; s.textContent = 'Letecký snímek';
         links.append(a, s);
+        // stejné lokální odkazy jako karta budovy: dům s obchodem nebo službou je pořád budova k přemodelování
+        const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
+        const adrP = dum.adr || vse[0].adr || '';
+        if (DEV && (adrP || dum.oid)) {
+          const nmP = pribeh?.name || '';
+          const pu = `http://127.0.0.1:8792/#adresa=${encodeURIComponent(adrP)}${nmP ? `&nazev=${encodeURIComponent(nmP)}` : ''}`;
+          const pridej = (text, url) => { const x = document.createElement('a'); x.href = url; x.target = '_blank'; x.rel = 'noopener'; x.textContent = text; links.append(x); };
+          pridej('🏛 Přemodelovat (lokálně)', `${pu}${dum.oid ? `&oid=${encodeURIComponent(dum.oid)}` : ''}&premodelovat=1`);
+          if (adrP) pridej('🏛 Do památek (lokálně)', pu);
+        }
         $('card').style.transform = '';
         $('card').hidden = false;
         const hlaseni = document.getElementById('report');
