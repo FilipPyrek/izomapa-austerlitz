@@ -39,7 +39,7 @@ assets/hrebeny.json
 # vlastní úpravy konkrétního města (ukázky jsou v priklady/)
 assets/custom_prep.py
 assets/custom_models.js
-assets/upresneni.json
+# assets/upresneni.json se trackuje: stáda koní této mapy
 assets/dominanty.json
 assets/oblasti.json
 assets/doplnky.json
@@ -50,6 +50,7 @@ assets/doplnky/
 !/assets/hriste.json
 !/assets/zabaged.json
 !/assets/vanoce.json
+!/assets/upresneni.json
 
 # hlášení: hesla serveru. wrangler.jsonc této mapy je veřejný (bez hesel) a patří do repa kvůli CI.
 .dev.vars
