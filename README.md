@@ -1,5 +1,7 @@
 # Izometrické Slavkovsko
 
+Adresa projektu: https://austerlitz-izomapa.pyrek.cz/
+
 Tato mapa je fork izomapy pro Slavkov u Brna a okolí. Původní návod izomapy zůstává níže.
 
 Autobusy IDS JMK v mapě jezdí podle jízdního řádu. Vlaky nejezdí: oficiální GTFS KORDIS nemá tvary tras.

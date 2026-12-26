@@ -7,6 +7,7 @@
  ],
  "podtitul": "Celé město z otevřených dat, jeden letní den.",
  "popis": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Jezdí autobusy IDS JMK podle jízdního řádu.",
+ "popis_sdileni": "izometrická mapa Slavkova u Brna a okolí",
  "url": "https://austerlitz-izomapa.pyrek.cz",
  "stred": [16.890839, 49.162555],
  "polovina": 1150.0,

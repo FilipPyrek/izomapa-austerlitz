@@ -73,7 +73,9 @@ E = lambda t: html.escape(t or '', quote=True)
 def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=False, page_url=None):
     site_url = (M.get('url') or '').rstrip('/')          # plná adresa webu (kvůli og:image a sitemap); prázdné = bez nich
     page_url = page_url or (site_url + '/' if site_url else '')
+    if not je_obec and os.path.exists('site/og.png'): og_cesta = 'og.png'   # vlastní náhled 1200×630 této mapy
     obrazek_url = urljoin(site_url + '/', og_cesta) if site_url else ''
+    popis_sdileni = M.get('popis_sdileni') or M['popis']
     mhd = M.get('mhd') or {}
     pohled = M.get('pohled')
     strom = M.get('vanocni_strom')
@@ -115,9 +117,13 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
     }
     app = re.sub(r'\{\{(\w+)\}\}', lambda m: fill[m.group(1)], SABLONA)
     og = f'''<meta property="og:image" content="{E(obrazek_url)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="{E(page_url)}">
 <link rel="canonical" href="{E(page_url)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(M['titulek'])}">
+<meta name="twitter:description" content="{E(popis_sdileni)}">
 <meta name="twitter:image" content="{E(obrazek_url)}">
 ''' if site_url else ''
     LD = json.dumps({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': M['titulek'], 'description': M['popis'],
@@ -136,7 +142,7 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{E(M['nazev'])}">
 <meta property="og:title" content="{E(M['titulek'])}">
-<meta property="og:description" content="{E(M['popis'])}">
+<meta property="og:description" content="{E(popis_sdileni)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{E(M['titulek'])}">
 <meta property="og:locale" content="cs_CZ">
@@ -144,7 +150,12 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
 <style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}body{{margin:0;font:14px system-ui}}[hidden]{{display:none!important}}</style>
 '''
     body_start = app.index('</style>') + len('</style>')
-    page = head + app[:body_start] + '\n</head>\n<body>\n' + app[body_start:] + '\n</body>\n</html>\n'
+    frag = app[:body_start]
+    # šablona města může mít vlastní tagy sdílení; v sestavené stránce je nechá jednou z build_html (obce mají jiné URL)
+    frag = re.sub(r'\n?<meta property="og:[^"]+" content="[^"]*">', '', frag)
+    frag = re.sub(r'\n?<meta name="twitter:[^"]+" content="[^"]*">', '', frag)
+    frag = re.sub(r'\n?<link rel="canonical" href="[^"]*">', '', frag)
+    page = head + frag + '\n</head>\n<body>\n' + app[body_start:] + '\n</body>\n</html>\n'
     open(html_out, 'w', encoding='utf-8').write(page)
     print(html_out, len(page))
     # og:image: vyrobí se jednou ze středu města/obce; vlastní soubor (1200×630) se nepřepisuje
