@@ -8,6 +8,8 @@ const TAJNE = 'Read(**/.env*),Read(**/.dev.vars*),Read(~/.ssh/**),Read(~/.aws/**
 export const NASTROJE = ['claude', 'grok'];
 export const MODELY = { claude: ['', 'sonnet', 'opus', 'haiku'], grok: ['grok-4.7', 'grok-4.6', 'grok-4.5'] };
 export const MODEL_VYCHOZI = { claude: '', grok: 'grok-4.7' };
+// UI a fronta drží holé id; grok --model dostane Fast vypnutý (levnější tarif), CLI nemá --fast
+export const modelGroka = (m) => `${m || MODEL_VYCHOZI.grok}[fast=false]`;
 export const KROKY = ['zalozeni', 'podklady', 'model', 'nahled', 'snimky'];
 const SLUG = /^[a-z0-9-]{1,40}$/;
 const jmeno = (f) => path.basename(String(f || ''));
@@ -231,7 +233,7 @@ export class Fronta {
       const deny = [...TAJNE.split(','), 'Bash(git *)', 'Bash(rm *)', 'Bash(curl *)', 'Bash(wget *)'];
       return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyModelare(this.root), '--permission-mode', 'dontAsk',
         ...allow.flatMap((pravidlo) => ['--allow', pravidlo]), ...deny.flatMap((pravidlo) => ['--deny', pravidlo]),
-        '--model', this.model || MODEL_VYCHOZI.grok, '--output-format', 'stream-json']];
+        '--model', modelGroka(this.model), '--output-format', 'stream-json']];
     }
     const allow = [...soubory, `Bash(node pamatky/nahled.mjs ${s}:*)`, `Bash(${this.py} pamatky/podklady_fotky.py ${s}:*)`];
     return [this.claude, ['-p', this.prompt(x), '--agent', 'modelar', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','),

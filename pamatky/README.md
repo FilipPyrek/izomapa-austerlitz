@@ -72,7 +72,7 @@ pamatky/render_mapa.sh                                # 7. render čtverců se s
    necommituje, nenasazuje a neschvaluje.
    **Nastavení `grok -p`:** nainstalujte Grok CLI, přihlaste se `grok login` a ověřte `grok whoami`. Jiná cesta:
    `IZO_GROK=/cesta/ke/grok npm run pamatky`. Dashboard hledá `grok` i v `~/.local/bin` a `~/.grok/bin`.
-   Model u Groka: `grok-4.7` (výchozí), `grok-4.6` nebo `grok-4.5`. Headless Grok `--agent` nespustí, proto jdou pokyny
+   Model u Groka: `grok-4.7` (výchozí), `grok-4.6` nebo `grok-4.5`. Fronta Grokovi vždy posílá stejné id s `[fast=false]` (Fast vypnutý, levnější tarif); v dashboardu zůstávají názvy bez příznaku. Headless Grok `--agent` nespustí, proto jdou pokyny
    z `.claude/agents/modelar.md` do promptu a `--rules`. Headless Grok se neptá, proto smí náhled modelu, Python z `.venv`
    (fotky, krátké měření), stahovat veřejné stránky a hledat na webu; tajemství, `git`, `rm`, `curl` a `wget` jsou zakázané.
    Claude má dál jen náhled modelu a dohledání fotek.

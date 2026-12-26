@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { Fronta, KROKY, MODEL_VYCHOZI, popisUdalosti, prikazGroka, pokynyModelare } from '../nastroje/pamatky_fronta.mjs';
+import { Fronta, KROKY, MODEL_VYCHOZI, modelGroka, popisUdalosti, prikazGroka, pokynyModelare } from '../nastroje/pamatky_fronta.mjs';
 
 assert.deepEqual(KROKY, ['zalozeni', 'podklady', 'model', 'nahled', 'snimky']);
 const novyKoren = () => {
@@ -159,7 +159,7 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   fs.writeFileSync(path.join(R, '.claude/agents/modelar.md'), '---\nname: modelar\n---\n\nJsi modelář vlastních modelů památek.\n');
   assert.equal(pokynyModelare(R), 'Jsi modelář vlastních modelů památek.');
 }
-// Grok: výchozí grok-4.7, oprávnění jako Slavkov (širší python, web), bez --agent / sonnet / fast=false
+// Grok: UI drží grok-4.7 / 4.6 / 4.5, příkaz vždy s [fast=false]; oprávnění jako Slavkov, bez --agent / sonnet
 {
   const R = novyKoren(), z = [], F = new Fronta({ root: R, spawn: falesny(R, { zaznam: z }), grok: 'grok' });
   const arg = (x, k) => (x.args.includes(k) ? x.args[x.args.indexOf(k) + 1] : null);
@@ -169,13 +169,16 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   assert.equal(F.stav().nastroj, 'grok');
   assert.equal(F.stav().model, 'grok-4.7');
   assert.equal(MODEL_VYCHOZI.grok, 'grok-4.7');
+  assert.equal(modelGroka('grok-4.7'), 'grok-4.7[fast=false]');
+  assert.equal(modelGroka('grok-4.6'), 'grok-4.6[fast=false]');
+  assert.equal(modelGroka('grok-4.5'), 'grok-4.5[fast=false]');
   assert.equal(F.nastavModel('sonnet'), false);
-  assert.equal(F.nastavModel('grok-4.7[fast=false]'), false);
+  assert.equal(F.nastavModel('grok-4.7[fast=false]'), false, 'příznak patří jen do příkazu, ne do volby v UI');
   assert.equal(F.nastavModel('grok-4.6'), true);
   await F.pridej({ slug: 'g' }); F.spust(); await dokud(() => pol(F, 'g').stav === 'hotovo');
   const m = modelCmd(z);
   assert.equal(m.cmd, 'grok');
-  assert.equal(arg(m, '--model'), 'grok-4.6');
+  assert.equal(arg(m, '--model'), 'grok-4.6[fast=false]');
   assert.equal(arg(m, '--permission-mode'), 'dontAsk');
   assert.equal(arg(m, '--output-format'), 'stream-json');
   assert.equal(arg(m, '--setting-sources'), null);
@@ -191,9 +194,12 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   assert.ok(denies.includes('Bash(git *)') && denies.includes('Bash(rm *)') && denies.includes('Bash(curl *)') && denies.includes('Bash(wget *)'));
   assert.ok(denies.includes('Read(**/.env*)'));
   const n = z.length; F.nastavModel('grok-4.5'); F.zarad('g', 'užší věž'); await dokud(() => pol(F, 'g').stav === 'hotovo' && z.length > n);
-  assert.equal(arg(modelCmd(z.slice(n)), '--model'), 'grok-4.5');
+  assert.equal(arg(modelCmd(z.slice(n)), '--model'), 'grok-4.5[fast=false]');
+  F.nastavModel('grok-4.7');
+  const n7 = z.length; F.zarad('g', 'vyšší věž'); await dokud(() => pol(F, 'g').stav === 'hotovo' && z.length > n7);
+  assert.equal(arg(modelCmd(z.slice(n7)), '--model'), 'grok-4.7[fast=false]');
   const F2 = new Fronta({ root: R, spawn: falesny(R) });
-  assert.equal(F2.stav().nastroj, 'grok'); assert.equal(F2.stav().model, 'grok-4.5');
+  assert.equal(F2.stav().nastroj, 'grok'); assert.equal(F2.stav().model, 'grok-4.7');
   assert.equal(F2.nastavNastroj('claude'), true);
   assert.equal(F2.stav().model, '', 'po přepnutí na Clauda se model vrátí na výchozí');
 }
