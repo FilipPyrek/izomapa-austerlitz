@@ -73,7 +73,9 @@ pamatky/render_mapa.sh                                # 7. render čtverců se s
    **Nastavení `grok -p`:** nainstalujte Grok CLI, přihlaste se `grok login` a ověřte `grok whoami`. Jiná cesta:
    `IZO_GROK=/cesta/ke/grok npm run pamatky`. Dashboard hledá `grok` i v `~/.local/bin` a `~/.grok/bin`.
    Model u Groka: `grok-4.7` (výchozí), `grok-4.6` nebo `grok-4.5`. Headless Grok `--agent` nespustí, proto jdou pokyny
-   z `.claude/agents/modelar.md` do promptu a `--rules`. Oprávnění jsou stejná úzká jako u Clauda.
+   z `.claude/agents/modelar.md` do promptu a `--rules`. Headless Grok se neptá, proto smí náhled modelu, Python z `.venv`
+   (fotky, krátké měření), stahovat veřejné stránky a hledat na webu; tajemství, `git`, `rm`, `curl` a `wget` jsou zakázané.
+   Claude má dál jen náhled modelu a dohledání fotek.
    Náhled modelu se renderuje v prohlížeči, který zahodí požadavky mimo tento počítač (i WebSockety a vyskakovací okna) a nemá service workery ani WebRTC. Výpis každého běhu je v `podklady-soukrome/pamatky/<slug>/beh.log`.
 7. **Do mapy** (`render_mapa.sh`): ze schválených udělá `pamatky/schvalene.json`, doplní vršky modelů pro obrys při
    najetí myší, připraví a vyrenderuje celé čtverce, kterých se schválené modely týkají (i sousedy přes šev), a obnoví

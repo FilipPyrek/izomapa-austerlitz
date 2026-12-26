@@ -223,14 +223,17 @@ export class Fronta {
   }
 
   prikazModelu(s, x) {
-    const allow = ['Read(./**)', 'Glob(./**)', 'Grep(./**)', `Edit(pamatky/${s}.js)`, `Write(pamatky/${s}.js)`, `Edit(podklady-soukrome/pamatky/${s}/**)`, `Write(podklady-soukrome/pamatky/${s}/**)`,
-      `Bash(node pamatky/nahled.mjs ${s}:*)`, `Bash(${this.py} pamatky/podklady_fotky.py ${s}:*)`];
+    const soubory = ['Read(./**)', 'Glob(./**)', 'Grep(./**)', `Edit(pamatky/${s}.js)`, `Write(pamatky/${s}.js)`, `Edit(podklady-soukrome/pamatky/${s}/**)`, `Write(podklady-soukrome/pamatky/${s}/**)`];
     if (this.nastroj === 'grok') {
-      // grok --agent headless nespustí, --setting-sources a --verbose nezná; Bash(příkaz:*) bere stejně jako Claude
+      // grok --agent headless nespustí, --setting-sources a --verbose nezná
+      // headless Grok se neptá: potřebuje širší python, náhled a web, jinak příkaz jen zamítne
+      const allow = [...soubory, 'Bash(node pamatky/nahled.mjs *)', `Bash(${this.py} *)`, `Bash(${this.py}:*)`, 'WebFetch', 'WebSearch'];
+      const deny = [...TAJNE.split(','), 'Bash(git *)', 'Bash(rm *)', 'Bash(curl *)', 'Bash(wget *)'];
       return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyModelare(this.root), '--permission-mode', 'dontAsk',
-        ...allow.flatMap((pravidlo) => ['--allow', pravidlo]), ...TAJNE.split(',').flatMap((pravidlo) => ['--deny', pravidlo]),
-        '--disable-web-search', '--model', this.model || MODEL_VYCHOZI.grok, '--output-format', 'stream-json']];
+        ...allow.flatMap((pravidlo) => ['--allow', pravidlo]), ...deny.flatMap((pravidlo) => ['--deny', pravidlo]),
+        '--model', this.model || MODEL_VYCHOZI.grok, '--output-format', 'stream-json']];
     }
+    const allow = [...soubory, `Bash(node pamatky/nahled.mjs ${s}:*)`, `Bash(${this.py} pamatky/podklady_fotky.py ${s}:*)`];
     return [this.claude, ['-p', this.prompt(x), '--agent', 'modelar', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','),
       // jen nastavení repa: povolení z ~/.claude a settings.local.json (git, curl…) by modelář jinak zdědil
       '--setting-sources', 'project', '--disallowedTools', TAJNE, ...(this.model ? ['--model', this.model] : []), '--output-format', 'stream-json', '--verbose']];

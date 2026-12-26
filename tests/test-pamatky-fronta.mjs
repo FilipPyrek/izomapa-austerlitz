@@ -159,7 +159,7 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   fs.writeFileSync(path.join(R, '.claude/agents/modelar.md'), '---\nname: modelar\n---\n\nJsi modelář vlastních modelů památek.\n');
   assert.equal(pokynyModelare(R), 'Jsi modelář vlastních modelů památek.');
 }
-// Grok: výchozí grok-4.7, úzká oprávnění jako Claude, bez --agent / sonnet / fast=false
+// Grok: výchozí grok-4.7, oprávnění jako Slavkov (širší python, web), bez --agent / sonnet / fast=false
 {
   const R = novyKoren(), z = [], F = new Fronta({ root: R, spawn: falesny(R, { zaznam: z }), grok: 'grok' });
   const arg = (x, k) => (x.args.includes(k) ? x.args[x.args.indexOf(k) + 1] : null);
@@ -182,13 +182,14 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   assert.ok(!m.args.includes('--verbose'));
   assert.ok(!m.args.includes('--agent'));
   assert.ok(!m.args.includes('--always-approve'));
-  assert.ok(m.args.includes('--disable-web-search'));
+  assert.ok(!m.args.includes('--disable-web-search'), 'Grok smí web jako ve Slavkově');
   assert.ok(m.args[m.args.indexOf('-p') + 1].includes('Jsi modelář'));
   assert.ok(String(arg(m, '--rules') || '').includes('Jsi modelář'));
   const allows = m.args.flatMap((a, i) => (a === '--allow' ? [m.args[i + 1]] : []));
-  assert.deepEqual(allows, ['Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(pamatky/g.js)', 'Write(pamatky/g.js)', 'Edit(podklady-soukrome/pamatky/g/**)', 'Write(podklady-soukrome/pamatky/g/**)', 'Bash(node pamatky/nahled.mjs g:*)', 'Bash(.venv/bin/python pamatky/podklady_fotky.py g:*)']);
-  assert.ok(!allows.includes('WebFetch') && !allows.includes('WebSearch'));
-  assert.ok(!allows.some((a) => a === 'Bash(.venv/bin/python *)' || a === 'Bash(node pamatky/nahled.mjs *)'));
+  assert.deepEqual(allows, ['Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(pamatky/g.js)', 'Write(pamatky/g.js)', 'Edit(podklady-soukrome/pamatky/g/**)', 'Write(podklady-soukrome/pamatky/g/**)', 'Bash(node pamatky/nahled.mjs *)', 'Bash(.venv/bin/python *)', 'Bash(.venv/bin/python:*)', 'WebFetch', 'WebSearch']);
+  const denies = m.args.flatMap((a, i) => (a === '--deny' ? [m.args[i + 1]] : []));
+  assert.ok(denies.includes('Bash(git *)') && denies.includes('Bash(rm *)') && denies.includes('Bash(curl *)') && denies.includes('Bash(wget *)'));
+  assert.ok(denies.includes('Read(**/.env*)'));
   const n = z.length; F.nastavModel('grok-4.5'); F.zarad('g', 'užší věž'); await dokud(() => pol(F, 'g').stav === 'hotovo' && z.length > n);
   assert.equal(arg(modelCmd(z.slice(n)), '--model'), 'grok-4.5');
   const F2 = new Fronta({ root: R, spawn: falesny(R) });
