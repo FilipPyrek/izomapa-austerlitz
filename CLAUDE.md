@@ -301,3 +301,11 @@ Role a postupy jsou v obyčejných návodech, takže platí pro libovolného age
   CSS: `00-zaklad-panel`, `10-karta-napoveda`, `20-vilda` (sledování), `30-mapa-ovladani`, `40-mobil`. Stejná čísla jako v Liberci = stejný oddíl,
   změny jde přebírat po souborech. Nový soubor = nové číslo na správném místě. Texty `{{…}}` doplní `build_html.py` z `mesto.json`
   (příp. `obce/<obec>.json`).
+
+## Fork Slavkov u Brna
+
+Tento repozitář je fork mapy Slavkov u Brna. Horní text je z původního izomapa (`adamklatovsky/izomapa`) a při pozdějším mergi se nemění.
+
+Tento fork commituje hotovou mapu: `site/` (prohlížeč a dlaždice pro nasazení), `mesto.json` a malé soubory města potřebné k hotové mapě (`assets/dmp_vysky.json`, `assets/hriste.json`, `assets/zabaged.json` a schválený model zámku v `pamatky/`). Ignorované zůstávají `build/`, `data/`, `data_*`, `.venv`, `node_modules`, tajemství a soukromé fotky památek.
+
+Při pozdějším mergi z `adamklatovsky/izomapa` ponech text upstreamu. Když vznikne konflikt, řeš jen tuto přidanou sekci a `.gitignore`.
