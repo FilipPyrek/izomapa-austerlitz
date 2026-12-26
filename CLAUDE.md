@@ -304,8 +304,8 @@ Role a postupy jsou v obyčejných návodech, takže platí pro libovolného age
 
 ## Fork Slavkov u Brna
 
-Tento repozitář je fork mapy Slavkov u Brna. Horní text je z původního izomapa (`adamklatovsky/izomapa`) a při pozdějším mergi se nemění.
+Tento repozitář je fork mapy Slavkov u Brna. Horní text je z původního izomapa (`adamklatovsky/izomapa`).
 
 Tento fork commituje hotovou mapu: `site/` (prohlížeč a dlaždice pro nasazení), `mesto.json` a malé soubory města potřebné k hotové mapě (`assets/dmp_vysky.json`, `assets/hriste.json`, `assets/zabaged.json` a schválený model zámku v `pamatky/`). Ignorované zůstávají `build/`, `data/`, `data_*`, `.venv`, `node_modules`, tajemství a soukromé fotky památek.
 
-Při pozdějším mergi z `adamklatovsky/izomapa` ponech text upstreamu. Když vznikne konflikt, řeš jen tuto přidanou sekci a `.gitignore`.
+Úpravy v kódu dělej tak, aby šlo později dobře mergovat změny z upstreamu `adamklatovsky/izomapa`. Když si nebudeš jistý, jak k dané úpravě v kódu přistoupit, zeptej se uživatele.
