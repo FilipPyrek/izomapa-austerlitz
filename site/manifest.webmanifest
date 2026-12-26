@@ -1,7 +1,7 @@
 {
- "name": "Izometrický Slavkov u Brna",
- "short_name": "Slavkov u Brna",
- "description": "Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.",
+ "name": "Izometrické Slavkovsko",
+ "short_name": "Slavkov u Brna a okolí",
+ "description": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.",
  "lang": "cs",
  "start_url": "./",
  "scope": "./",

@@ -50,8 +50,7 @@ assets/doplnky/
 !/assets/hriste.json
 !/assets/zabaged.json
 
-# hlášení: vlastní konfigurace a hesla serveru
-/wrangler.jsonc
+# hlášení: hesla serveru. wrangler.jsonc této mapy je veřejný (bez hesel) a patří do repa kvůli CI.
 .dev.vars
 .wrangler/
 assets/ruian_budovy.json

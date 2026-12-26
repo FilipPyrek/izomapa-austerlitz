@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://austerlitz-izomapa.pyrek.cz/sitemap.xml

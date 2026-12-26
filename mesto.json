@@ -1,13 +1,13 @@
 {
- "nazev": "Slavkov u Brna",
- "titulek": "Izometrický Slavkov u Brna",
+ "nazev": "Slavkov u Brna a okolí",
+ "titulek": "Izometrické Slavkovsko",
  "h1": [
-  "Izometrický",
-  "Slavkov u Brna"
+  "Izometrické",
+  "Slavkovsko"
  ],
  "podtitul": "Celé město z otevřených dat, jeden letní den.",
- "popis": "Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.",
- "url": "",
+ "popis": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.",
+ "url": "https://austerlitz-izomapa.pyrek.cz",
  "stred": [16.890839, 49.162555],
  "polovina": 1150.0,
  "ctverce": [
@@ -40,5 +40,7 @@
  "vanocni_strom": null,
  "chodci": false,
  "potoky": true,
- "letadla": false
+ "letadla": false,
+ "hlaseni": true,
+ "statistika": true
 }

@@ -7,17 +7,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Slavkov u Brna">
-<meta property="og:title" content="Izometrický Slavkov u Brna">
-<meta property="og:description" content="Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.">
+<meta name="apple-mobile-web-app-title" content="Slavkov u Brna a okolí">
+<meta property="og:title" content="Izometrické Slavkovsko">
+<meta property="og:description" content="Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Izometrický Slavkov u Brna">
+<meta property="og:site_name" content="Izometrické Slavkovsko">
 <meta property="og:locale" content="cs_CZ">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Izometrický Slavkov u Brna", "description": "Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.", "inLanguage": "cs", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "spatialCoverage": {"@type": "Place", "name": "Slavkov u Brna"}, "isBasedOn": ["https://www.openstreetmap.org/", "https://overturemaps.org/", "https://geoportal.cuzk.cz/"]}</script>
+<meta property="og:image" content="https://austerlitz-izomapa.pyrek.cz/og.jpg">
+<meta property="og:url" content="https://austerlitz-izomapa.pyrek.cz/">
+<link rel="canonical" href="https://austerlitz-izomapa.pyrek.cz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://austerlitz-izomapa.pyrek.cz/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Izometrické Slavkovsko", "description": "Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.", "inLanguage": "cs", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "spatialCoverage": {"@type": "Place", "name": "Slavkov u Brna a okolí"}, "isBasedOn": ["https://www.openstreetmap.org/", "https://overturemaps.org/", "https://geoportal.cuzk.cz/"]}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style>
-<title>Izometrický Slavkov u Brna</title>
+<title>Izometrické Slavkovsko</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.">
+<meta name="description" content="Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -308,7 +313,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
 <body>
 
 
-<div id="map" aria-label="Izometrická pixel-art mapa Slavkov u Brna"><div id="osd"></div><div id="pluginLayers"></div><canvas id="fx"></canvas></div>
+<div id="map" aria-label="Izometrická pixel-art mapa Slavkov u Brna a okolí"><div id="osd"></div><div id="pluginLayers"></div><canvas id="fx"></canvas></div>
 <div class="loading" id="loading">Načítám mapu…</div>
 
 <button class="fold" id="fold" type="button" aria-controls="panel" aria-expanded="true" aria-label="Zasunout panel" title="Zasunout panel">‹</button>
@@ -316,7 +321,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
 <aside class="panel" id="panel">
   <div class="head">
     <div>
-      <h1>Izometrický <span>Slavkov u Brna</span></h1>
+      <h1>Izometrické <span>Slavkovsko</span></h1>
       <p class="sub" id="sub">Celé město z otevřených dat, jeden letní den.</p>
     </div>
     <div class="head-btns">
@@ -425,7 +430,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   <button class="px-btn close" id="helpClose" type="button" aria-label="Zavřít">×</button>
   <h2 id="helpTitle">O&nbsp;mapě</h2>
   <p><button class="px-btn app-btn" id="plochaBtn" type="button">📱 Přidat na plochu</button></p>
-  <p>Izometrický pohled na celé město Slavkov u Brna. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.</p>
+  <p>Izometrický pohled na Slavkovsko. Budovy, silnice, železnice, voda a krajina. Letní den, bez živého provozu.</p>
   <h3>Ovládání</h3>
   <ul>
     <li><b>Posun a&nbsp;přiblížení:</b> tažení myší nebo prstem, kolečko nebo dva prsty. Dvojklik přiblíží.</li>
@@ -981,7 +986,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     else repTarget = null;
   }
   // hlášení nepřesností: jen když je zapnuté v mesto.json ("hlaseni": true) a běží server z hlaseni/
-  const HLASENI = false;
+  const HLASENI = true;
   $('report').hidden = !HLASENI;
   let repTarget = null;
   const repMsg = (t, cls) => { $('repMsg').textContent = t; $('repMsg').className = cls ? 'rep-' + cls : ''; };
@@ -1107,8 +1112,8 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
 
   // ---------- anonymní souhrnná statistika ("statistika": true v mesto.json) ----------
   // Prohlížeč jen sčítá (bez cookies, bez ID) a součty pošle při odchodu (a po každé půlhodině) na /api/stat. #heat=30 = heatmapa pro správce.
-  $('statNote').hidden = !false;
-  var STAT = { d: {}, act: Date.now(), sec: 0, bucket: null, off: !false || /heat/.test(location.hash) || navigator.webdriver };
+  $('statNote').hidden = !true;
+  var STAT = { d: {}, act: Date.now(), sec: 0, bucket: null, off: !true || /heat/.test(location.hash) || navigator.webdriver };
   function st(t, k, n = 1) { if (!STAT || STAT.off || !k) return; const o = STAT.d[t] || (STAT.d[t] = {}); k = String(k).slice(0, 80); o[k] = (o[k] || 0) + n; }
   if (!STAT.off) {
     st('n', isMobile() ? 'mobil' : 'počítač');
@@ -1143,9 +1148,9 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     addEventListener('pagehide', flush);
   }
   // správce: #heat=30 (dní, 0 = vše) přihlásí heslem z /api/stat a ukáže heatmapu prohlížených míst a nejčastější položky
-  const heatDni = false ? (location.hash.match(/heat=(\d+)/) || [])[1] : undefined;
+  const heatDni = true ? (location.hash.match(/heat=(\d+)/) || [])[1] : undefined;
   // #heat připsaný do adresy otevřené mapy stránku nenačte znovu, tak ji načíst
-  if (false) addEventListener('hashchange', () => { if (heatDni === undefined && /heat=\d+/.test(location.hash)) location.reload(); });
+  if (true) addEventListener('hashchange', () => { if (heatDni === undefined && /heat=\d+/.test(location.hash)) location.reload(); });
   if (heatDni !== undefined) fetch(`api/stat?dni=${heatDni}`, { cache: 'no-store' }).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((S) => {
     const cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5';
     $('osd').append(cv);
