@@ -1,5 +1,9 @@
 # Izometrické Slavkovsko
 
+<p align="center">
+  <img src="site/og.png" alt="Izometrické Slavkovsko se zámkem" style="max-height: 300px;">
+</p>
+
 Adresa projektu: https://austerlitz-izomapa.pyrek.cz/
 
 Tato mapa je fork izomapy pro Slavkov u Brna a okolí. Původní návod izomapy zůstává níže.
