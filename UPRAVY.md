@@ -18,3 +18,7 @@ Tento soubor zapisuje větší změny oproti upstreamu https://github.com/adamkl
 - 2026-12-26: Na začátek `README.md` přibyla sekce „Izometrické Slavkovsko“ se zdroji tohoto forku. Původní text izomapy zůstal pod ní. `CLAUDE.md` říká, že tato sekce má při mergi zůstat nahoře. Popis mapy už netvrdí, že mapa nemá živý provoz: jezdí autobusy IDS JMK.
 - 2026-12-26: Do mapy přibyly příběhy míst v `mista.json` a vánoční strom na Palackého náměstí před Společenským domem (`assets/vanoce.json`). Městské opevnění není zapsané, protože bod z Wikipedie na ortofotu neukazuje zachovaný úsek hradby.
 - 2026-12-26: Vánoční strom je na bodu, který zadal Filip: 49.153912, 16.876198. Na třech pastvinách, které označil, jsou ilustrační stáda po šesti koních (`assets/upresneni.json`): 49.145946, 16.911885; 49.170063, 16.923980; 49.168802, 16.925809. Počet koní Filip neznal, proto je počet jen ilustrační.
+- 2026-12-26: Na bodu 49.14770276457663, 16.88222198476273 je kluziště 30 × 15 m a na bodu 49.15419621949664, 16.876525711419056 šest vánočních stánků na Palackého náměstí (`assets/vanoce.json`).
+- 2026-12-26: Stáda koní na stejných třech pastvinách jsou větší: 18 koní v okruhu 55 m, 14 koní v okruhu 42 m a 18 koní v okruhu 24 m. Třetí okruh zůstal menší, protože bod je asi 25 m od okraje pastviny.
+- 2026-12-26: Fotbalové hřiště u bodu 49.15720766695866, 16.873892918185508 má v doplňku sport dresy SK Slavkov u Brna (modrá a bílá, poloměr 70 m).
+- 2026-12-26: Doplněk Najdeš to? je v místní stavbě vypnutý a z náhledu odstraněný.

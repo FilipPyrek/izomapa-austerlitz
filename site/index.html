@@ -2833,7 +2833,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     return { c: toImg(x, y, g + 7), lights };
   });
   // kluziště (mesto.json "kluziste": [{lat, lon, d: délka m, s: šířka m, a: natočení delší strany ve ° od východu}]): jen v zimě
-  const rinks = ([] || []).map((k, i) => {
+  const rinks = ([{"lat": 49.14770276457663, "lon": 16.88222198476273, "d": 30, "s": 15, "a": 0}] || []).map((k, i) => {
     const cx = (k.lon - cam.lon0) * cam.kx, cy = (k.lat - cam.lat0) * cam.ky, a = (k.a || 0) * Math.PI / 180, L = k.d || 40, W = k.s || 20;
     const ux = Math.cos(a), uy = Math.sin(a);
     const at = (s, t) => [cx + ux * s - uy * t, cy + uy * s + ux * t];
@@ -2845,7 +2845,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   // vánoční stánky (mesto.json "vanocni_stanky"): stánky jsou ve vrstvě výzdoby (render.html mode=xmas), tady jen noční osvětlení.
   // Rozměry musí odpovídat render.html: stánek w × 2,4 m, okap 2,2 m, pult na straně −t, okénko 0,95–1,95 m.
   const stalls = [];
-  for (const k of [] || []) {
+  for (const k of [{"lat": 49.15419621949664, "lon": 16.876525711419056, "a": 90, "n": 6}] || []) {
     const n = k.n || 5, wS = k.w || 3.0, m = k.m ?? 1.2, a = (k.a || 0) * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
     const x0 = (k.lon - cam.lon0) * cam.kx, y0 = (k.lat - cam.lat0) * cam.ky;
     for (let i = 0; i < n; i++) {

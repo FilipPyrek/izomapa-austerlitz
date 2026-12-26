@@ -1,7 +1,7 @@
 {
   "stada": [
-    {"typ": "kone", "lat": 49.145946, "lon": 16.911885, "pocet": 6, "radius": 30},
-    {"typ": "kone", "lat": 49.170063, "lon": 16.923980, "pocet": 6, "radius": 30},
-    {"typ": "kone", "lat": 49.168802, "lon": 16.925809, "pocet": 6, "radius": 30}
+    {"typ": "kone", "lat": 49.145946, "lon": 16.911885, "pocet": 18, "radius": 55},
+    {"typ": "kone", "lat": 49.170063, "lon": 16.923980, "pocet": 14, "radius": 42},
+    {"typ": "kone", "lat": 49.168802, "lon": 16.925809, "pocet": 18, "radius": 24}
   ]
 }
