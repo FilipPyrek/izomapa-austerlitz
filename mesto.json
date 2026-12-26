@@ -38,9 +38,9 @@
   "zdroj_url": null
  },
  "vanocni_strom": null,
- "chodci": false,
+ "chodci": true,
  "potoky": true,
- "letadla": false,
+ "letadla": true,
  "hlaseni": true,
  "statistika": true
 }
