@@ -10,5 +10,17 @@
   "oids": [
    "2da18c5d-3122-42f9-ba36-e8d432907dfd"
   ]
+ },
+ "kostel-vzkriseni-pane": {
+  "vrsek": 56.9,
+  "obalka": [
+   -1071.1,
+   -806.28,
+   -1019.99,
+   -743.15
+  ],
+  "oids": [
+   "22ccfe4c-8e9b-4073-be8a-d35806fc8213"
+  ]
  }
 }

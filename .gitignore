@@ -24,12 +24,14 @@ assets/hrebeny.json
 !/pamatky/_kit.js
 !/pamatky/_ukazka.js
 !/pamatky/_drobne.js
-# schválený model zámku a stav dashboardu potřebné k rebuildu této mapy
+# schválené modely zámku a kostela a stav dashboardu potřebné k rebuildu této mapy
 !/pamatky/schvalene.json
 !/pamatky/seznam.json
 !/pamatky/vrsky.json
 !/pamatky/zamek-slavkov.js
 !/pamatky/zamek-slavkov.json
+!/pamatky/kostel-vzkriseni-pane.js
+!/pamatky/kostel-vzkriseni-pane.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
 # /mesto.json se trackuje: čtverce a texty aktuální mapy Slavkov u Brna
