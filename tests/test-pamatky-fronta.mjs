@@ -159,7 +159,7 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   fs.writeFileSync(path.join(R, '.claude/agents/modelar.md'), '---\nname: modelar\n---\n\nJsi modelář vlastních modelů památek.\n');
   assert.equal(pokynyModelare(R), 'Jsi modelář vlastních modelů památek.');
 }
-// Grok: UI drží grok-4.7 / 4.6 / 4.5, příkaz vždy s [fast=false]; oprávnění jako Slavkov, bez --agent / sonnet
+// Grok: UI drží grok-4.7 / 4.6 / 4.5, příkaz vždy s [fast=false]; plná práva, bez --agent / sonnet
 {
   const R = novyKoren(), z = [], F = new Fronta({ root: R, spawn: falesny(R, { zaznam: z }), grok: 'grok' });
   const arg = (x, k) => (x.args.includes(k) ? x.args[x.args.indexOf(k) + 1] : null);
@@ -179,23 +179,17 @@ assert.match(pokynyModelare('/tmp/neni-koren'), /Jsi modelář/);
   const m = modelCmd(z);
   assert.equal(m.cmd, 'grok');
   assert.equal(arg(m, '--model'), 'grok-4.6[fast=false]');
-  assert.equal(arg(m, '--permission-mode'), 'dontAsk');
+  assert.equal(arg(m, '--permission-mode'), 'bypassPermissions');
   assert.equal(arg(m, '--output-format'), 'stream-json');
   assert.equal(arg(m, '--setting-sources'), null);
   assert.ok(!m.args.includes('--verbose'));
   assert.ok(!m.args.includes('--agent'));
-  assert.ok(!m.args.includes('--always-approve'));
-  assert.ok(!m.args.includes('--disable-web-search'), 'Grok smí web jako ve Slavkově');
+  assert.ok(m.args.includes('--always-approve'), 'headless Grok se nemůže zeptat');
+  assert.ok(!m.args.includes('--allow'), 'plná práva nemají úzký allow list');
+  assert.ok(!m.args.includes('--deny'), 'deny by i při always-approve dál blokoval příkazy');
+  assert.ok(!m.args.includes('--disable-web-search'), 'Grok smí web');
   assert.ok(m.args[m.args.indexOf('-p') + 1].includes('Jsi modelář'));
   assert.ok(String(arg(m, '--rules') || '').includes('Jsi modelář'));
-  assert.ok(String(arg(m, '--rules') || '').includes('.venv/bin/python'), 'Grok má počítat přes .venv/bin/python');
-  assert.ok(String(arg(m, '--rules') || '').includes('node --input-type=module -e'), 'Grok nemá pouštět node -e');
-  assert.ok(m.args[m.args.indexOf('-p') + 1].includes('.venv/bin/python'));
-  const allows = m.args.flatMap((a, i) => (a === '--allow' ? [m.args[i + 1]] : []));
-  assert.deepEqual(allows, ['Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(pamatky/g.js)', 'Write(pamatky/g.js)', 'Edit(podklady-soukrome/pamatky/g/**)', 'Write(podklady-soukrome/pamatky/g/**)', 'Bash(node pamatky/nahled.mjs *)', 'Bash(.venv/bin/python *)', 'Bash(.venv/bin/python:*)', 'WebFetch', 'WebSearch']);
-  const denies = m.args.flatMap((a, i) => (a === '--deny' ? [m.args[i + 1]] : []));
-  assert.ok(denies.includes('Bash(git *)') && denies.includes('Bash(rm *)') && denies.includes('Bash(curl *)') && denies.includes('Bash(wget *)'));
-  assert.ok(denies.includes('Read(**/.env*)'));
   const n = z.length; F.nastavModel('grok-4.5'); F.zarad('g', 'užší věž'); await dokud(() => pol(F, 'g').stav === 'hotovo' && z.length > n);
   assert.equal(arg(modelCmd(z.slice(n)), '--model'), 'grok-4.5[fast=false]');
   F.nastavModel('grok-4.7');

@@ -62,7 +62,7 @@ function nastrojUdalosti(e) {
   return null;
 }
 
-const MODELAR_VYCHOZI = `Jsi modelář vlastních modelů památek v projektu izomapa. Než začneš, přečti si celé pamatky/ZADANI_MODELARE.md, pamatky/README.md, pamatky/_kit.js a pamatky/_ukazka.js. Měníš jen pamatky/<slug>.js a podklady-soukrome/pamatky/<slug>/model.md. Nikdy neschvaluj a nezapisuj rozhodnuti.json. Nic necommituj, nenasazuj, nepushuj. Výpočty a skripty dělej přes .venv/bin/python, ne přes holé python3 a ne přes node --input-type=module -e. Node používej jen na pamatky/nahled.mjs.`;
+const MODELAR_VYCHOZI = `Jsi modelář vlastních modelů památek v projektu izomapa. Než začneš, přečti si celé pamatky/ZADANI_MODELARE.md, pamatky/README.md, pamatky/_kit.js a pamatky/_ukazka.js. Měníš jen pamatky/<slug>.js a podklady-soukrome/pamatky/<slug>/model.md. Nikdy neschvaluj a nezapisuj rozhodnuti.json. Nic necommituj, nenasazuj, nepushuj.`;
 // pokyny Groka ber z checkoutu, ze kterého běží dashboard; IZO_ROOT může být jiný checkout s daty
 const KOREN_KODU = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -236,12 +236,9 @@ export class Fronta {
     const soubory = ['Read(./**)', 'Glob(./**)', 'Grep(./**)', `Edit(pamatky/${s}.js)`, `Write(pamatky/${s}.js)`, `Edit(podklady-soukrome/pamatky/${s}/**)`, `Write(podklady-soukrome/pamatky/${s}/**)`];
     if (this.nastroj === 'grok') {
       // grok --agent headless nespustí, --setting-sources a --verbose nezná
-      // headless Grok se neptá: potřebuje širší python, náhled a web, jinak příkaz jen zamítne
-      const allow = [...soubory, 'Bash(node pamatky/nahled.mjs *)', `Bash(${this.py} *)`, `Bash(${this.py}:*)`, 'WebFetch', 'WebSearch'];
-      const deny = [...TAJNE.split(','), 'Bash(git *)', 'Bash(rm *)', 'Bash(curl *)', 'Bash(wget *)'];
-      return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyGroka(this.root), '--permission-mode', 'dontAsk',
-        ...allow.flatMap((pravidlo) => ['--allow', pravidlo]), ...deny.flatMap((pravidlo) => ['--deny', pravidlo]),
-        '--model', modelGroka(this.model), '--output-format', 'stream-json']];
+      // Grok má plná práva: headless běh se nemůže zeptat a model jinak zastaví i běžné příkazy jako ls a node.
+      return [this.grok, ['-p', this.prompt(x, true), '--rules', pokynyGroka(this.root), '--permission-mode', 'bypassPermissions',
+        '--always-approve', '--model', modelGroka(this.model), '--output-format', 'stream-json']];
     }
     const allow = [...soubory, `Bash(node pamatky/nahled.mjs ${s}:*)`, `Bash(${this.py} pamatky/podklady_fotky.py ${s}:*)`];
     return [this.claude, ['-p', this.prompt(x), '--agent', 'modelar', '--permission-mode', 'dontAsk', '--allowedTools', allow.join(','),
