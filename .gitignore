@@ -5,12 +5,13 @@ __pycache__/
 build/
 data/
 data_*/
-site/
+# site/ se trackuje: hotový prohlížeč a dlaždice pro nasazení mapy
 .DS_Store
 # podklady, které nepatří do veřejného repa (fotky, screenshoty map)
 fotky/
 podklady/
 # vygenerovaná data ČÚZK (python dmp_vysky.py, nastroje/zabaged.py)
+# výjimky níže: výšky, pole a hřiště potřebné k rebuildu této mapy
 assets/zabaged.json
 assets/dmp_vysky.json
 assets/strechy_orto.json
@@ -23,9 +24,15 @@ assets/hrebeny.json
 !/pamatky/_kit.js
 !/pamatky/_ukazka.js
 !/pamatky/_drobne.js
+# schválený model zámku a stav dashboardu potřebné k rebuildu této mapy
+!/pamatky/schvalene.json
+!/pamatky/seznam.json
+!/pamatky/vrsky.json
+!/pamatky/zamek-slavkov.js
+!/pamatky/zamek-slavkov.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
-/mesto.json
+# /mesto.json se trackuje: čtverce a texty aktuální mapy Slavkov u Brna
 /mista.json
 /obce/
 
@@ -39,6 +46,9 @@ assets/doplnky.json
 assets/doplnky/
 # a vše ostatní v assets/ (výstupy nastroje/*.py, vanoce.json, satelit.json…): sdílené ukázky jsou v priklady/
 /assets/*
+!/assets/dmp_vysky.json
+!/assets/hriste.json
+!/assets/zabaged.json
 
 # hlášení: vlastní konfigurace a hesla serveru
 /wrangler.jsonc
