@@ -33,14 +33,34 @@
  "href": 207.8,
  "dno": -43,
  "mhd": {
-  "gtfs": null,
-  "zdroj": null,
-  "zdroj_url": null
+  "gtfs": "https://kordis-jmk.cz/gtfs/gtfs.zip",
+  "zdroj": "IDS JMK",
+  "zdroj_url": "https://www.idsjmk.cz/"
  },
  "vanocni_strom": null,
  "chodci": true,
  "potoky": true,
  "letadla": true,
  "hlaseni": true,
- "statistika": true
+ "statistika": true,
+ "pocasi": true,
+ "vitr": true,
+ "pluhy": true,
+ "doprava": {
+  "kraj": "Jihomoravský kraj"
+ },
+ "sousedi": [
+  {
+   "nazev": "Rousínov",
+   "url": "https://rousinov.skoula.cz/",
+   "lat": 49.20105,
+   "lon": 16.88004
+  },
+  {
+   "nazev": "Brno",
+   "url": "https://brno2000.cz/",
+   "lat": 49.1951,
+   "lon": 16.6068
+  }
+ ]
 }

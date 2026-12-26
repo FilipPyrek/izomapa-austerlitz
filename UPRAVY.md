@@ -11,3 +11,7 @@ Tento soubor zapisuje větší změny oproti upstreamu https://github.com/adamkl
 - 2026-12-26: Workers Logs se znovu zapnuly, invocation logs zůstaly zapnuté.
 - 2026-12-26: Zapnuli se chodci a skutečná letadla nad mapou.
 - 2026-12-26: Založen tento soubor `UPRAVY.md` a do `CLAUDE.md` přibyla povinnost ho při větších změnách doplňovat a při mergi upstreamu ho číst.
+- 2026-12-26: Mapa odkazuje na sousední izomapy Rousínov (https://rousinov.skoula.cz/) a Brno (https://brno2000.cz/).
+- 2026-12-26: Zapnulo se počasí a vítr z Open-Meteo, živé sypače ŘSD, autobusy IDS JMK z oficiálního GTFS KORDIS a hustota aut ze sčítání ŘSD 2025 pro Jihomoravský kraj. Vlaky zůstaly vypnuté: GTFS nemá tvary tras.
+- 2026-12-26: Zapnuly se doplňky Rallye, Najdeš to?, ptáci, rybáři, pole a sport. Volavky mají rákosí z ortofota. Železniční přejezdy jsou z OpenStreetMap.
+- 2026-12-26: Barvy střech jsou z ortofota ČÚZK a tvary střech z DMP OK a DMR 5G. Dlaždice se kvůli tomu překreslily. Vánoční strom, stáda a zapsané příběhy míst zatím v mapě nejsou.
