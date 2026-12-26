@@ -92,6 +92,12 @@
       if (typeof env.night === 'number') { state.night = Math.max(0, Math.min(1, env.night)); $('night').value = Math.round(state.night * 100); applyTime(); }
     },
     getUiSlot(slotName = 'sidebar-tabs') { return slotName === 'sidebar-tabs' ? $('pluginTabsSlot') : null; },
+    buildingHooks: [],
+    placeHooks: [],
+    searchFns: [],
+    onBuilding(fn) { if (typeof fn === 'function') this.buildingHooks.push(fn); return () => { const i = this.buildingHooks.indexOf(fn); if (i >= 0) this.buildingHooks.splice(i, 1); }; },
+    onPlace(fn) { if (typeof fn === 'function') this.placeHooks.push(fn); return () => { const i = this.placeHooks.indexOf(fn); if (i >= 0) this.placeHooks.splice(i, 1); }; },
+    searchExtra(fn) { if (typeof fn === 'function') this.searchFns.push(fn); return () => { const i = this.searchFns.indexOf(fn); if (i >= 0) this.searchFns.splice(i, 1); }; },
     loadPlugin: (id) => loadPlugin(id),                 // doplněk s "kdy": "rucne" (nebo dřív, než nastane jeho chvíle)
     // pro hry s vlastním vozidlem (doplněk rallye): data čtverců, kresba schovaná za domy a stromy, čím je bod zakrytý, strom, dům, hranice mapy
     onChunkData(fn) { for (const [k, c] of Object.entries(CH)) if (c.buildings) fn(k, c); onChunk.push(fn); },   // fn(klíč čtverce, data z overlay/<čtverec>.json) pro načtené i budoucí čtverce

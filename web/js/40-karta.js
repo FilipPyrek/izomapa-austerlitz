@@ -1,5 +1,6 @@
   // ---------- karta ----------
   function showCard({ title, text, rows, lon, lat, k, link, linkText, target, anon, odkazy }) {
+    document.getElementById('komerceKarta')?.remove();   // seznam provozoven z předchozí karty sem nepatří
     $('cardTitle').textContent = title; if (!anon) st('b', title);   // anon: budova bez jména, vybrané místo
     if (k && !(LAYERS.find((l) => l.key === k) || {}).status?.startsWith('hotovo')) { const t = document.createElement('span'); t.className = 'wip-tag'; t.textContent = 'Rozpracováno'; $('cardTitle').append(' ', t); }
     $('cardText').hidden = !text; $('cardText').textContent = text || '';
@@ -62,6 +63,10 @@
   const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
   function showBuilding(b) {
     state.sel = b;
+    for (const fn of window.Izomapa?.buildingHooks || []) {
+      let r; try { r = fn(b); } catch (err) { console.error(err); }
+      if (r === true) return;
+    }
     const pl = placeOf(b);
     const nm = pl ? pl.name : b.name;
     const story = (pl && pl.text) || b.text || (nm && placeByName[nm] ? placeByName[nm].text : null);
@@ -91,10 +96,16 @@
     // místo bez budovy (náměstí, hřbitov, přehrada): klik do 40 m od jeho špendlíku (1 px = 0,2 m)
     let pl = null, bd = 200;
     for (const p of OV.places) { if (!shown(p.k)) continue; const d = Math.hypot(ix - p.xy[0], iy - p.xy[1]); if (d < bd) { pl = p; bd = d; } }
-    if (pl) { showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return; }
+    if (pl) {
+      for (const fn of window.Izomapa?.placeHooks || []) {
+        let r; try { r = fn(pl); } catch (err) { console.error(err); }
+        if (r === true) return;
+      }
+      showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return;
+    }
     showCard({ title: 'Vybrané místo', anon: true, rows: [], lon, lat });
   }
-  const closeCard = () => { $('card').hidden = true; state.sel = null; };
+  const closeCard = () => { document.getElementById('komerceKarta')?.remove(); $('card').hidden = true; state.sel = null; };
   $('cardClose').addEventListener('click', closeCard);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('card').hidden && !document.querySelector('dialog[open]') && !e.target.matches('input, textarea')) closeCard(); });
   // mobil: kartu jde stáhnout prstem dolů

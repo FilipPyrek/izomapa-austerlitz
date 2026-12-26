@@ -1,0 +1,860 @@
+{
+  "mista": [
+    {
+      "nazev": "Hostinec U černého lva",
+      "lat": 49.152157,
+      "lon": 16.876597,
+      "kategorie": "jidlo",
+      "adresa": "Palackého nám. 81",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hotel Florian",
+      "lat": 49.144511,
+      "lon": 16.873937,
+      "kategorie": "jidlo",
+      "adresa": "Nádražní 909",
+      "prichytit": false
+    },
+    {
+      "nazev": "Restaurace Bonaparte",
+      "lat": 49.153919,
+      "lon": 16.875886,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 126",
+      "prichytit": false
+    },
+    {
+      "nazev": "Restaurace na golfu",
+      "lat": 49.15793,
+      "lon": 16.871961,
+      "kategorie": "jidlo",
+      "adresa": "Na Golfovém hřišti 1510",
+      "prichytit": false
+    },
+    {
+      "nazev": "Restaurace Na Hradbách",
+      "lat": 49.153326,
+      "lon": 16.872346,
+      "kategorie": "jidlo",
+      "adresa": "Kollárova 801",
+      "prichytit": false
+    },
+    {
+      "nazev": "Slavkovský pivovar",
+      "lat": 49.149642,
+      "lon": 16.888667,
+      "kategorie": "jidlo",
+      "adresa": "U Mlýna 1422",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vina House",
+      "lat": 49.153154,
+      "lon": 16.875599,
+      "kategorie": "jidlo",
+      "adresa": "Brněnská 642",
+      "prichytit": false
+    },
+    {
+      "nazev": "Wings",
+      "lat": 49.152424,
+      "lon": 16.877105,
+      "kategorie": "jidlo",
+      "adresa": "Palackého nám. 75",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zámecká restaurace Austerlitz",
+      "lat": 49.154776,
+      "lon": 16.874492,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 1",
+      "prichytit": false
+    },
+    {
+      "nazev": "Black rose barber cafe",
+      "lat": 49.153116,
+      "lon": 16.875203,
+      "kategorie": "jidlo",
+      "adresa": "Úzká 680",
+      "prichytit": false
+    },
+    {
+      "nazev": "Cafe 2 Go",
+      "lat": 49.153888,
+      "lon": 16.875823,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 126",
+      "prichytit": false
+    },
+    {
+      "nazev": "Cafe Doubek",
+      "lat": 49.151347,
+      "lon": 16.87683,
+      "kategorie": "jidlo",
+      "adresa": "Československé armády 1885",
+      "prichytit": false
+    },
+    {
+      "nazev": "Cukrárna a kavárna U Tří císařů",
+      "lat": 49.152685,
+      "lon": 16.877321,
+      "kategorie": "jidlo",
+      "adresa": "Palackého nám. 73",
+      "prichytit": true
+    },
+    {
+      "nazev": "Karlova pekárna",
+      "lat": 49.152998,
+      "lon": 16.876879,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 70",
+      "prichytit": false
+    },
+    {
+      "nazev": "Krámek",
+      "lat": 49.152911,
+      "lon": 16.876962,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 71",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kulhánek & Drápal",
+      "lat": 49.152988,
+      "lon": 16.876468,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 88",
+      "prichytit": false
+    },
+    {
+      "nazev": "Styl kavárna, cukrárna",
+      "lat": 49.152285,
+      "lon": 16.876585,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 82",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zámecká kavárna",
+      "lat": 49.154774,
+      "lon": 16.874483,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 1",
+      "prichytit": false
+    },
+    {
+      "nazev": "Gold doner kebab",
+      "lat": 49.151893,
+      "lon": 16.878194,
+      "kategorie": "jidlo",
+      "adresa": "Hradební 289",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hostinec Na Špitálce",
+      "lat": 49.152162,
+      "lon": 16.870935,
+      "kategorie": "jidlo",
+      "adresa": "Špitálská 734",
+      "prichytit": false
+    },
+    {
+      "nazev": "Klub u Richarda",
+      "lat": 49.158438,
+      "lon": 16.878495,
+      "kategorie": "jidlo",
+      "adresa": "Jiráskova 498",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kuchyň Andrla",
+      "lat": 49.147597,
+      "lon": 16.876526,
+      "kategorie": "jidlo",
+      "adresa": "Československé armády 347",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kurdský kebab",
+      "lat": 49.15118,
+      "lon": 16.866774,
+      "kategorie": "jidlo",
+      "adresa": "Špitálská 752",
+      "prichytit": false
+    },
+    {
+      "nazev": "Pivnice Bučanda",
+      "lat": 49.15372,
+      "lon": 16.881076,
+      "kategorie": "jidlo",
+      "adresa": "Bučovická 141",
+      "prichytit": false
+    },
+    {
+      "nazev": "U Dvou kapříků",
+      "lat": 49.156997,
+      "lon": 16.873035,
+      "kategorie": "jidlo",
+      "adresa": "U Stadionu",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vinotéka Austerlitz",
+      "lat": 49.153282,
+      "lon": 16.875647,
+      "kategorie": "jidlo",
+      "adresa": "Brněnská 640",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vinotéka u Ledvy",
+      "lat": 49.150599,
+      "lon": 16.876741,
+      "kategorie": "jidlo",
+      "adresa": "Československé armády 1084",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vinotéka Ševčík",
+      "lat": 49.152419,
+      "lon": 16.864048,
+      "kategorie": "jidlo",
+      "adresa": "Křenovická 1854",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vinárna u Jindřicha",
+      "lat": 49.153356,
+      "lon": 16.876766,
+      "kategorie": "jidlo",
+      "adresa": "Palackého náměstí 68",
+      "prichytit": false
+    },
+    {
+      "nazev": "Billa",
+      "lat": 49.1522,
+      "lon": 16.86408,
+      "kategorie": "obchody",
+      "adresa": "Křenovická 1854",
+      "prichytit": false
+    },
+    {
+      "nazev": "CH Design",
+      "lat": 49.153228,
+      "lon": 16.876363,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 69",
+      "prichytit": false
+    },
+    {
+      "nazev": "Chovatelské potřeby Slavkov",
+      "lat": 49.151726,
+      "lon": 16.877681,
+      "kategorie": "obchody",
+      "adresa": "B. Němcové 1553",
+      "prichytit": true
+    },
+    {
+      "nazev": "Coop",
+      "lat": 49.150642,
+      "lon": 16.881255,
+      "kategorie": "obchody",
+      "adresa": "Polní 1465",
+      "prichytit": false
+    },
+    {
+      "nazev": "Cyklo Kyjovský",
+      "lat": 49.142423,
+      "lon": 16.879614,
+      "kategorie": "obchody",
+      "adresa": "Československé armády 1213",
+      "prichytit": false
+    },
+    {
+      "nazev": "Dokola",
+      "lat": 49.153976,
+      "lon": 16.877943,
+      "kategorie": "obchody",
+      "adresa": "Husova 58",
+      "prichytit": false
+    },
+    {
+      "nazev": "Elektro - Rudolf",
+      "lat": 49.152747,
+      "lon": 16.87654,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 87",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hodinářství Štěrba",
+      "lat": 49.151903,
+      "lon": 16.876718,
+      "kategorie": "obchody",
+      "adresa": "Za Branou 278",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hruška",
+      "lat": 49.157844,
+      "lon": 16.882788,
+      "kategorie": "obchody",
+      "adresa": "Zlatá hora 1412",
+      "prichytit": false
+    },
+    {
+      "nazev": "Josef Bajko",
+      "lat": 49.153332,
+      "lon": 16.882459,
+      "kategorie": "obchody",
+      "adresa": "Bučovická 1446",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kuda",
+      "lat": 49.152753,
+      "lon": 16.876987,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 71",
+      "prichytit": false
+    },
+    {
+      "nazev": "La. Obchůdek",
+      "lat": 49.152693,
+      "lon": 16.876549,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 85",
+      "prichytit": false
+    },
+    {
+      "nazev": "Lidl",
+      "lat": 49.147145,
+      "lon": 16.876017,
+      "kategorie": "obchody",
+      "adresa": "Československé armády",
+      "prichytit": false
+    },
+    {
+      "nazev": "Makovec",
+      "lat": 49.151191,
+      "lon": 16.866528,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 754",
+      "prichytit": false
+    },
+    {
+      "nazev": "Nářadí Slavkov",
+      "lat": 49.14723,
+      "lon": 16.875215,
+      "kategorie": "obchody",
+      "adresa": "",
+      "prichytit": false
+    },
+    {
+      "nazev": "Papír hračky drogerie Hlásenský",
+      "lat": 49.152557,
+      "lon": 16.877045,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 72",
+      "prichytit": false
+    },
+    {
+      "nazev": "Penny Market",
+      "lat": 49.151123,
+      "lon": 16.866352,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 754",
+      "prichytit": false
+    },
+    {
+      "nazev": "Pepco",
+      "lat": 49.150676,
+      "lon": 16.867022,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 1853",
+      "prichytit": false
+    },
+    {
+      "nazev": "Profi oděvy",
+      "lat": 49.153273,
+      "lon": 16.876793,
+      "kategorie": "obchody",
+      "adresa": "Palackého náměstí 68",
+      "prichytit": false
+    },
+    {
+      "nazev": "Pugetka",
+      "lat": 49.154299,
+      "lon": 16.877256,
+      "kategorie": "obchody",
+      "adresa": "Husova 6",
+      "prichytit": false
+    },
+    {
+      "nazev": "Remax Delta",
+      "lat": 49.154048,
+      "lon": 16.877357,
+      "kategorie": "obchody",
+      "adresa": "Husova 61",
+      "prichytit": false
+    },
+    {
+      "nazev": "Stavebniny Stanam",
+      "lat": 49.152405,
+      "lon": 16.871762,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 730",
+      "prichytit": false
+    },
+    {
+      "nazev": "Super zoo",
+      "lat": 49.150836,
+      "lon": 16.867011,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 1853",
+      "prichytit": false
+    },
+    {
+      "nazev": "Tabák",
+      "lat": 49.151968,
+      "lon": 16.876715,
+      "kategorie": "obchody",
+      "adresa": "Palackého náměstí 79",
+      "prichytit": false
+    },
+    {
+      "nazev": "Tabák Valmont",
+      "lat": 49.152144,
+      "lon": 16.864092,
+      "kategorie": "obchody",
+      "adresa": "Křenovická 1854",
+      "prichytit": false
+    },
+    {
+      "nazev": "Teta",
+      "lat": 49.152341,
+      "lon": 16.864054,
+      "kategorie": "obchody",
+      "adresa": "Křenovická 1854",
+      "prichytit": false
+    },
+    {
+      "nazev": "Traficon",
+      "lat": 49.151251,
+      "lon": 16.866634,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 752",
+      "prichytit": false
+    },
+    {
+      "nazev": "U Bedničky",
+      "lat": 49.151502,
+      "lon": 16.876924,
+      "kategorie": "obchody",
+      "adresa": "Československé armády 245",
+      "prichytit": false
+    },
+    {
+      "nazev": "U Walterů",
+      "lat": 49.15308,
+      "lon": 16.87685,
+      "kategorie": "obchody",
+      "adresa": "Palackého náměstí 70",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vitoul",
+      "lat": 49.152261,
+      "lon": 16.87125,
+      "kategorie": "obchody",
+      "adresa": "Špitálská 733",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zahradnictví Tesák",
+      "lat": 49.151128,
+      "lon": 16.873328,
+      "kategorie": "obchody",
+      "adresa": "Slovákova 338",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zahradní centrum v Aleji",
+      "lat": 49.152239,
+      "lon": 16.86346,
+      "kategorie": "obchody",
+      "adresa": "Křenovická 1286",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zdeňka",
+      "lat": 49.153157,
+      "lon": 16.875531,
+      "kategorie": "obchody",
+      "adresa": "Palackého nám. 123",
+      "prichytit": false
+    },
+    {
+      "nazev": "Švadlenka",
+      "lat": 49.152813,
+      "lon": 16.87627,
+      "kategorie": "obchody",
+      "adresa": "Palackého náměstí 87",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kadeřnictví L&M",
+      "lat": 49.150893,
+      "lon": 16.876739,
+      "kategorie": "sluzby",
+      "adresa": "Československé armády 1086",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kosmetické STUDIO Šťastná kůže",
+      "lat": 49.151666,
+      "lon": 16.875944,
+      "kategorie": "sluzby",
+      "adresa": "Za Branou 279",
+      "prichytit": false
+    },
+    {
+      "nazev": "Stříhni si",
+      "lat": 49.159477,
+      "lon": 16.879682,
+      "kategorie": "sluzby",
+      "adresa": "Tyršova 428",
+      "prichytit": false
+    },
+    {
+      "nazev": "Tattoo Dobermann",
+      "lat": 49.1515,
+      "lon": 16.876523,
+      "kategorie": "sluzby",
+      "adresa": "Československé armády 254",
+      "prichytit": false
+    },
+    {
+      "nazev": "Golf Hotel Austerlitz",
+      "lat": 49.157964,
+      "lon": 16.872091,
+      "kategorie": "ubytovani",
+      "adresa": "Na Golfovém hřišti 1510",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hotel Napoleon",
+      "lat": 49.152447,
+      "lon": 16.877276,
+      "kategorie": "ubytovani",
+      "adresa": "Palackého náměstí 75",
+      "prichytit": false
+    },
+    {
+      "nazev": "Hotel Olga",
+      "lat": 49.152616,
+      "lon": 16.878722,
+      "kategorie": "ubytovani",
+      "adresa": "Zborovská 45",
+      "prichytit": false
+    },
+    {
+      "nazev": "Vila Austerlitz",
+      "lat": 49.145847,
+      "lon": 16.878521,
+      "kategorie": "ubytovani",
+      "adresa": "Československé armády 362",
+      "prichytit": false
+    },
+    {
+      "nazev": "Benu",
+      "lat": 49.152381,
+      "lon": 16.864053,
+      "kategorie": "lekarny",
+      "adresa": "Křenovická 1854",
+      "prichytit": false
+    },
+    {
+      "nazev": "Lékárna Slavkov",
+      "lat": 49.156342,
+      "lon": 16.879475,
+      "kategorie": "lekarny",
+      "adresa": "Malinovského 551",
+      "prichytit": false
+    },
+    {
+      "nazev": "Na náměstí",
+      "lat": 49.151957,
+      "lon": 16.877181,
+      "kategorie": "lekarny",
+      "adresa": "B. Němcové 282",
+      "prichytit": false
+    },
+    {
+      "nazev": "Zámecká lékárna",
+      "lat": 49.154356,
+      "lon": 16.876948,
+      "kategorie": "lekarny",
+      "adresa": "Husova 5",
+      "prichytit": false
+    },
+    {
+      "nazev": "EuroOil",
+      "lat": 49.153089,
+      "lon": 16.887108,
+      "kategorie": "cerpaci-stanice",
+      "adresa": "Bucovicka",
+      "prichytit": false
+    },
+    {
+      "nazev": "OMV Špitálská 1540",
+      "lat": 49.1505,
+      "lon": 16.865332,
+      "kategorie": "cerpaci-stanice",
+      "adresa": "Špitálská 1540",
+      "prichytit": false
+    },
+    {
+      "nazev": "OMV Špitálská 1460",
+      "lat": 49.150568,
+      "lon": 16.86623,
+      "kategorie": "cerpaci-stanice",
+      "adresa": "Špitálská 1460",
+      "prichytit": false
+    },
+    {
+      "nazev": "Komerční banka",
+      "lat": 49.153439,
+      "lon": 16.876777,
+      "kategorie": "sluzby",
+      "adresa": "Palackého náměstí 67",
+      "prichytit": false
+    },
+    {
+      "nazev": "MONETA",
+      "lat": 49.153187,
+      "lon": 16.876552,
+      "kategorie": "sluzby",
+      "adresa": "Palackého nám. 89",
+      "prichytit": true
+    },
+    {
+      "nazev": "Partners",
+      "lat": 49.153966,
+      "lon": 16.878765,
+      "kategorie": "sluzby",
+      "adresa": "Husova 15",
+      "prichytit": false
+    },
+    {
+      "nazev": "Česká spořitelna",
+      "lat": 49.153382,
+      "lon": 16.876212,
+      "kategorie": "sluzby",
+      "adresa": "Palackého nám. 123",
+      "prichytit": false
+    },
+    {
+      "nazev": "Beast Gym",
+      "lat": 49.153846,
+      "lon": 16.875445,
+      "kategorie": "sport",
+      "adresa": "Palackého nám. 126",
+      "prichytit": false
+    },
+    {
+      "nazev": "Fit studio Slavkov",
+      "lat": 49.15178,
+      "lon": 16.874909,
+      "kategorie": "sport",
+      "adresa": "U Synagogy 258",
+      "prichytit": true
+    },
+    {
+      "nazev": "JimGym",
+      "lat": 49.146547,
+      "lon": 16.861655,
+      "kategorie": "sport",
+      "adresa": "Dvůr Rybník 380",
+      "prichytit": true
+    },
+    {
+      "nazev": "Master Fitness",
+      "lat": 49.151833,
+      "lon": 16.867462,
+      "kategorie": "sport",
+      "adresa": "Špitálská 1857",
+      "prichytit": true
+    },
+    {
+      "nazev": "Ohmygym",
+      "lat": 49.149361,
+      "lon": 16.877086,
+      "kategorie": "sport",
+      "adresa": "Československé armády 699",
+      "prichytit": false
+    },
+    {
+      "nazev": "Yogiam",
+      "lat": 49.152702,
+      "lon": 16.871681,
+      "kategorie": "sport",
+      "adresa": "Špitálská 794",
+      "prichytit": false
+    },
+    {
+      "nazev": "Auto - Bayer",
+      "lat": 49.152686,
+      "lon": 16.894022,
+      "kategorie": "autoservisy",
+      "adresa": "Bučovická 299",
+      "prichytit": false
+    },
+    {
+      "nazev": "BEKA",
+      "lat": 49.149118,
+      "lon": 16.878592,
+      "kategorie": "autoservisy",
+      "adresa": "Československé armády 217",
+      "prichytit": true
+    },
+    {
+      "nazev": "Carwellness",
+      "lat": 49.15092,
+      "lon": 16.875563,
+      "kategorie": "autoservisy",
+      "adresa": "Slovákova 1428",
+      "prichytit": false
+    },
+    {
+      "nazev": "DEKRA STK",
+      "lat": 49.149151,
+      "lon": 16.877747,
+      "kategorie": "autoservisy",
+      "adresa": "Československé armády 217",
+      "prichytit": false
+    },
+    {
+      "nazev": "Josef Novoměstský",
+      "lat": 49.154093,
+      "lon": 16.880117,
+      "kategorie": "autoservisy",
+      "adresa": "Tyršova 136",
+      "prichytit": false
+    },
+    {
+      "nazev": "MOTO-PNEU",
+      "lat": 49.149526,
+      "lon": 16.889524,
+      "kategorie": "autoservisy",
+      "adresa": "Mlýna 1552",
+      "prichytit": true
+    },
+    {
+      "nazev": "SO Opravny",
+      "lat": 49.141426,
+      "lon": 16.879065,
+      "kategorie": "autoservisy",
+      "adresa": "Československé armády 1173",
+      "prichytit": false
+    },
+    {
+      "nazev": "Dentistar",
+      "lat": 49.151695,
+      "lon": 16.881946,
+      "kategorie": "sluzby",
+      "adresa": "Smetanova 520",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kerea Klinika",
+      "lat": 49.15288,
+      "lon": 16.877,
+      "kategorie": "sluzby",
+      "adresa": "Palackého náměstí 71",
+      "prichytit": false
+    },
+    {
+      "nazev": "Levet",
+      "lat": 49.152982,
+      "lon": 16.886051,
+      "kategorie": "sluzby",
+      "adresa": "Bučovická 169",
+      "prichytit": false
+    },
+    {
+      "nazev": "MUDr. Dagmar Silerova",
+      "lat": 49.156623,
+      "lon": 16.880007,
+      "kategorie": "sluzby",
+      "adresa": "Tyršova 324",
+      "prichytit": true
+    },
+    {
+      "nazev": "MVDr. Jan Zobač",
+      "lat": 49.153545,
+      "lon": 16.884045,
+      "kategorie": "sluzby",
+      "adresa": "Bučovická 155",
+      "prichytit": false
+    },
+    {
+      "nazev": "MVDr. Májek Petr",
+      "lat": 49.152852,
+      "lon": 16.879664,
+      "kategorie": "sluzby",
+      "adresa": "Lidická 310",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kámen Dekor",
+      "lat": 49.148637,
+      "lon": 16.877543,
+      "kategorie": "sluzby",
+      "adresa": "Československé armády 940",
+      "prichytit": false
+    },
+    {
+      "nazev": "LIKO-S",
+      "lat": 49.144578,
+      "lon": 16.867027,
+      "kategorie": "sluzby",
+      "adresa": "U Splavu 1419",
+      "prichytit": true
+    },
+    {
+      "nazev": "Allianz",
+      "lat": 49.151707,
+      "lon": 16.876979,
+      "kategorie": "sluzby",
+      "adresa": "B. Němcové 243",
+      "prichytit": false
+    },
+    {
+      "nazev": "JUDr. Blanka Lotreková",
+      "lat": 49.15035,
+      "lon": 16.876792,
+      "kategorie": "sluzby",
+      "adresa": "Československé armády 1047",
+      "prichytit": false
+    },
+    {
+      "nazev": "Kooperativa",
+      "lat": 49.151839,
+      "lon": 16.876698,
+      "kategorie": "sluzby",
+      "adresa": "Za branou 263",
+      "prichytit": false
+    },
+    {
+      "nazev": "Renáta Rumpová",
+      "lat": 49.152785,
+      "lon": 16.895645,
+      "kategorie": "sluzby",
+      "adresa": "Bučovická 325",
+      "prichytit": false
+    }
+  ]
+}

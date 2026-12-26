@@ -12,6 +12,7 @@ Zdroje navíc oproti původní mapě:
 - Barvy střech a rákosí pro volavky: [ortofoto ČÚZK](https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer)
 - Železniční přejezdy: [OpenStreetMap](https://www.openstreetmap.org/copyright) přes Overpass
 - Počasí a vítr: [Open-Meteo](https://open-meteo.com/)
+- Komerční místa (ikony obchodů a služeb): [OpenStreetMap](https://www.openstreetmap.org/copyright), [Overture Maps](https://overturemaps.org/), veřejné katalogy [slavkovak.cz](https://www.slavkovak.cz/), Průvodce Gastrem, [kavarny.lazenskakava.cz](https://kavarny.lazenskakava.cz/), [Najisto.cz](https://www.najisto.cz/), [Firmy.cz](https://www.firmy.cz/), [Slavkovsko.cz](https://www.slavkovsko.cz/) a weby provozoven. Adresy jsou z ČÚZK.
 
 # izomapa
 

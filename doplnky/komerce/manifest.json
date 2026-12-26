@@ -1,0 +1,20 @@
+{
+  "id": "komerce",
+  "name": "Obchody a služby",
+  "version": "1.0.0",
+  "description": "Komerční místa jako ikony kategorií. Název po najetí myší, společná karta domu, hledání podle názvu a filtr ve Vrstvách.",
+  "hook": "overlay_hook.py",
+  "scripts": ["komerce.js"],
+  "styles": ["komerce.css"],
+  "defaults": {
+    "obchody_a_sluzby": true,
+    "jidlo": true,
+    "obchody": true,
+    "sluzby": true,
+    "ubytovani": true,
+    "lekarny": true,
+    "cerpaci_stanice": true,
+    "autoservisy": true,
+    "sport": true
+  }
+}

@@ -22,3 +22,8 @@ Tento soubor zapisuje větší změny oproti upstreamu https://github.com/adamkl
 - 2026-12-26: Stáda koní na stejných třech pastvinách jsou větší: 18 koní v okruhu 55 m, 14 koní v okruhu 42 m a 18 koní v okruhu 24 m. Třetí okruh zůstal menší, protože bod je asi 25 m od okraje pastviny.
 - 2026-12-26: Fotbalové hřiště u bodu 49.15720766695866, 16.873892918185508 má v doplňku sport dresy SK Slavkov u Brna (modrá a bílá, poloměr 70 m).
 - 2026-12-26: Doplněk Najdeš to? je v místní stavbě vypnutý a z náhledu odstraněný.
+- 2026-12-26: Přibyla vrstva Obchody a služby: 107 komerčních míst ve Slavkově jako ikony kategorií, hledání podle názvu a společná karta domu s více provozovnami. Příběhy v `mista.json` zůstaly. Šest míst dál než 10 m od budovy v mapě není.
+- 2026-12-26: U domu s příběhem stojí ikona provozovny nad názvem místa a klik na ikonu otevře příběh i provozovnu. Nápis provozovny po najetí myší má stejnou velikost, styl a výšku jako název místa.
+- 2026-12-26: Klik na budovu, na název místa i na ikonu otevře stejnou kartu se všemi dostupnými údaji. Provozovny jsou v kartě vždy s ikonou, názvem a typem. Ikony na mapě jsou o 15 % větší.
+- 2026-12-26: Nová karta už nepřenáší seznam provozoven z předchozího domu.
+- 2026-12-26: U provozovny na kartě je kategorie, adresa budovy jen jednou dole.

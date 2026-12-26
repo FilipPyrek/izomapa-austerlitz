@@ -4,6 +4,13 @@
     viewer.viewport.zoomTo(zoomImg * W / viewer.viewport.getContainerSize().x);
     if (isMobile()) setMenu(false);
   }
+  function otevriMisto(p) {
+    for (const fn of window.Izomapa?.placeHooks || []) {
+      let r; try { r = fn(p); } catch (err) { console.error(err); }
+      if (r === true) return;
+    }
+    showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] });
+  }
   const placesUl = $('places');
   const placesAbc = [...myPlaces].sort((a, b) => a.name.localeCompare(b.name, 'cs'));
   var renderPlaces = () => {
@@ -11,7 +18,7 @@
     for (const p of placesAbc) {
       if (!shown(p.k)) continue;
       const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name;
-      b.addEventListener('click', () => { goTo(p.xy[0], p.xy[1], 1.4); showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); });
+      b.addEventListener('click', () => { goTo(p.xy[0], p.xy[1], 1.4); otevriMisto(p); });
       li.appendChild(b); placesUl.appendChild(li);
     }
   };
@@ -22,7 +29,7 @@
     if (OBEC && n.obec && n.obec !== OBEC) continue;
     index.push({ label: n.name, kind: 'soused', k: n.k, n: norm(n.name), go: () => { goTo(n.xy[0], n.xy[1], 1.4); showCard({ title: n.name, text: n.text || 'Sousední izometrická mapa.', lon: n.lon, lat: n.lat, k: n.k, link: neighborHref(n), linkText: `Přejít na mapu ${n.name} ↗`, target: n.target, rows: [['Sousední mapa', n.name]] }); } });
   }
-  for (const p of OV.places) index.push({ label: p.name, kind: 'místo', k: p.k, n: norm(p.name), go: () => { goTo(p.xy[0], p.xy[1], 1.4); showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); } });
+  for (const p of OV.places) index.push({ label: p.name, kind: 'místo', k: p.k, n: norm(p.name), go: () => { goTo(p.xy[0], p.xy[1], 1.4); otevriMisto(p); } });
   for (const s of OV.streets) index.push({ label: s.name, kind: 'ulice', k: s.k, n: norm(s.name), go: () => goTo(s.xy[0], s.xy[1], 0.9) });
   // adresy celé mapy jsou ve zvláštním souboru, načtou se při prvním psaní do hledání
   let addrLoad = null;
@@ -38,11 +45,12 @@
     res.forEach((r, i) => {
       const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
       if (i === cur) b.className = 'on';
+      if (r.ikona) { const img = document.createElement('img'); img.src = r.ikona; img.alt = ''; img.className = 'komerce-hled'; b.append(img); }
       const s1 = document.createElement('span'); s1.textContent = r.label; const s2 = document.createElement('small'); s2.textContent = r.kind;
       b.append(s1, s2); b.addEventListener('click', () => pick(r)); li.appendChild(b); ul.appendChild(li);
     });
   }
-  function pick(r) { st('s', ['místo', 'ulice', 'soused'].includes(r.kind) ? r.label : r.kind);   // adresy jen jako druh, ne konkrétní dům
+  function pick(r) { if (r.kind !== 'provozovna') st('s', ['místo', 'ulice', 'soused'].includes(r.kind) ? r.label : r.kind);   // adresy jen jako druh, ne konkrétní dům; provozovny bez nové statistiky
     r.go(); $('q').value = r.label; res = []; cur = -1; renderResults(); }
   $('qClear').addEventListener('click', () => { const q = $('q'); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });   // křížek v poli
   $('q').addEventListener('input', (e) => {
@@ -50,9 +58,10 @@
     cur = -1;
     if (q.length < 2) { res = []; renderResults(); return; }
     if (!addrLoad) { loadAddr().then(() => addrLoad && e.target.dispatchEvent(new Event('input'))); }   // po chybě znovu nehledat (jinak dokola)
-    const pool = index.filter((r) => shown(r.k)), seenL = new Set();
+    const extra = (window.Izomapa?.searchFns || []).flatMap((fn) => { try { return fn() || []; } catch (err) { console.error(err); return []; } });
+    const pool = [...index, ...extra].filter((r) => shown(r.k)), seenL = new Set();
     const starts = pool.filter((r) => r.n.startsWith(q)), inside = pool.filter((r) => !r.n.startsWith(q) && r.n.includes(q));
-    const order = { 'místo': 0, soused: 0.2, 'zastávka': 0.5, budova: 1, ulice: 2, adresa: 3 };
+    const order = { 'místo': 0, provozovna: 0.1, soused: 0.2, 'zastávka': 0.5, budova: 1, ulice: 2, adresa: 3 };
     res = [...starts, ...inside].filter((r) => !seenL.has(r.kind + r.label) && seenL.add(r.kind + r.label)).sort((a, b) => (a.n.startsWith(q) === b.n.startsWith(q) ? order[a.kind] - order[b.kind] : 0)).slice(0, 8);
     renderResults();
   });

@@ -441,7 +441,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   </ul>
   <p class="muted" id="statNote" hidden>Mapa sbírá jen anonymní souhrnnou statistiku (kolik lidí přišlo, která místa si prohlížejí, co hledají). Bez cookies a&nbsp;bez sledování konkrétních lidí.</p>
   <p class="muted">Vytvořeno nástrojem <a href="https://github.com/adamklatovsky/izomapa" target="_blank" rel="noopener">izomapa</a> od <a href="https://www.adamklatovsky.cz/" target="_blank" rel="noopener">Adama Klatovského</a> (původní mapa: <a href="https://izomapa.fun" target="_blank" rel="noopener">izometrický Liberec</a>).<br>
-  Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) a&nbsp;Overture Maps, terén Terrarium (AWS Open Data), výšky budov a&nbsp;stromů, ortofoto a&nbsp;ZABAGED © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (CC BY 4.0), jízdní řády MHD © <a href="https://www.idsjmk.cz/" target="_blank" rel="noopener">IDS JMK</a>, počasí a vítr © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), letadla © <a href="https://adsb.lol/" target="_blank" rel="noopener">adsb.lol</a> (ODbL), sypače zimní údržby © <a href="https://udrzba.rsd.cz/" target="_blank" rel="noopener">ŘSD ČR</a>, intenzity dopravy © <a href="https://www.rsd.cz/silnice-a-dalnice/scitani-dopravy" target="_blank" rel="noopener">ŘSD ČR</a> (Celostátní sčítání dopravy).</p>
+  Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) a&nbsp;Overture Maps, terén Terrarium (AWS Open Data), výšky budov a&nbsp;stromů, ortofoto a&nbsp;ZABAGED © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (CC BY 4.0), jízdní řády MHD © <a href="https://www.idsjmk.cz/" target="_blank" rel="noopener">IDS JMK</a>, počasí a vítr © <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), letadla © <a href="https://adsb.lol/" target="_blank" rel="noopener">adsb.lol</a> (ODbL), sypače zimní údržby © <a href="https://udrzba.rsd.cz/" target="_blank" rel="noopener">ŘSD ČR</a>, intenzity dopravy © <a href="https://www.rsd.cz/silnice-a-dalnice/scitani-dopravy" target="_blank" rel="noopener">ŘSD ČR</a> (Celostátní sčítání dopravy), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">komerční místa: OpenStreetMap</a>, <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps</a>, <a href="https://www.slavkovak.cz/" target="_blank" rel="noopener">veřejné katalogy slavkovak.cz</a>, Průvodce Gastrem, <a href="https://kavarny.lazenskakava.cz/" target="_blank" rel="noopener">kavarny.lazenskakava.cz</a>, <a href="https://www.najisto.cz/" target="_blank" rel="noopener">Najisto.cz</a>, <a href="https://www.firmy.cz/" target="_blank" rel="noopener">Firmy.cz</a>, <a href="https://www.slavkovsko.cz/" target="_blank" rel="noopener">Slavkovsko.cz</a>, weby provozoven, adresy z ČÚZK, seznam komerčních míst není ověřený registr.</p>
 </dialog>
 <dialog class="help plocha" id="plochaDlg" aria-labelledby="plochaTitle">
   <button class="px-btn close" id="plochaClose" type="button" aria-label="Zavřít">×</button>
@@ -956,6 +956,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
 
   // ---------- karta ----------
   function showCard({ title, text, rows, lon, lat, k, link, linkText, target, anon, odkazy }) {
+    document.getElementById('komerceKarta')?.remove();   // seznam provozoven z předchozí karty sem nepatří
     $('cardTitle').textContent = title; if (!anon) st('b', title);   // anon: budova bez jména, vybrané místo
     if (k && !(LAYERS.find((l) => l.key === k) || {}).status?.startsWith('hotovo')) { const t = document.createElement('span'); t.className = 'wip-tag'; t.textContent = 'Rozpracováno'; $('cardTitle').append(' ', t); }
     $('cardText').hidden = !text; $('cardText').textContent = text || '';
@@ -1018,6 +1019,10 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   const DEV = ['localhost', '127.0.0.1'].includes(location.hostname);
   function showBuilding(b) {
     state.sel = b;
+    for (const fn of window.Izomapa?.buildingHooks || []) {
+      let r; try { r = fn(b); } catch (err) { console.error(err); }
+      if (r === true) return;
+    }
     const pl = placeOf(b);
     const nm = pl ? pl.name : b.name;
     const story = (pl && pl.text) || b.text || (nm && placeByName[nm] ? placeByName[nm].text : null);
@@ -1047,10 +1052,16 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     // místo bez budovy (náměstí, hřbitov, přehrada): klik do 40 m od jeho špendlíku (1 px = 0,2 m)
     let pl = null, bd = 200;
     for (const p of OV.places) { if (!shown(p.k)) continue; const d = Math.hypot(ix - p.xy[0], iy - p.xy[1]); if (d < bd) { pl = p; bd = d; } }
-    if (pl) { showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return; }
+    if (pl) {
+      for (const fn of window.Izomapa?.placeHooks || []) {
+        let r; try { r = fn(pl); } catch (err) { console.error(err); }
+        if (r === true) return;
+      }
+      showCard({ title: pl.name, text: pl.text, lon: pl.lon, lat: pl.lat, k: pl.k, rows: [] }); return;
+    }
     showCard({ title: 'Vybrané místo', anon: true, rows: [], lon, lat });
   }
-  const closeCard = () => { $('card').hidden = true; state.sel = null; };
+  const closeCard = () => { document.getElementById('komerceKarta')?.remove(); $('card').hidden = true; state.sel = null; };
   $('cardClose').addEventListener('click', closeCard);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('card').hidden && !document.querySelector('dialog[open]') && !e.target.matches('input, textarea')) closeCard(); });
   // mobil: kartu jde stáhnout prstem dolů
@@ -1216,6 +1227,13 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     viewer.viewport.zoomTo(zoomImg * W / viewer.viewport.getContainerSize().x);
     if (isMobile()) setMenu(false);
   }
+  function otevriMisto(p) {
+    for (const fn of window.Izomapa?.placeHooks || []) {
+      let r; try { r = fn(p); } catch (err) { console.error(err); }
+      if (r === true) return;
+    }
+    showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] });
+  }
   const placesUl = $('places');
   const placesAbc = [...myPlaces].sort((a, b) => a.name.localeCompare(b.name, 'cs'));
   var renderPlaces = () => {
@@ -1223,7 +1241,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     for (const p of placesAbc) {
       if (!shown(p.k)) continue;
       const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name;
-      b.addEventListener('click', () => { goTo(p.xy[0], p.xy[1], 1.4); showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); });
+      b.addEventListener('click', () => { goTo(p.xy[0], p.xy[1], 1.4); otevriMisto(p); });
       li.appendChild(b); placesUl.appendChild(li);
     }
   };
@@ -1234,7 +1252,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     if (OBEC && n.obec && n.obec !== OBEC) continue;
     index.push({ label: n.name, kind: 'soused', k: n.k, n: norm(n.name), go: () => { goTo(n.xy[0], n.xy[1], 1.4); showCard({ title: n.name, text: n.text || 'Sousední izometrická mapa.', lon: n.lon, lat: n.lat, k: n.k, link: neighborHref(n), linkText: `Přejít na mapu ${n.name} ↗`, target: n.target, rows: [['Sousední mapa', n.name]] }); } });
   }
-  for (const p of OV.places) index.push({ label: p.name, kind: 'místo', k: p.k, n: norm(p.name), go: () => { goTo(p.xy[0], p.xy[1], 1.4); showCard({ title: p.name, text: p.text, lon: p.lon, lat: p.lat, k: p.k, rows: [] }); } });
+  for (const p of OV.places) index.push({ label: p.name, kind: 'místo', k: p.k, n: norm(p.name), go: () => { goTo(p.xy[0], p.xy[1], 1.4); otevriMisto(p); } });
   for (const s of OV.streets) index.push({ label: s.name, kind: 'ulice', k: s.k, n: norm(s.name), go: () => goTo(s.xy[0], s.xy[1], 0.9) });
   // adresy celé mapy jsou ve zvláštním souboru, načtou se při prvním psaní do hledání
   let addrLoad = null;
@@ -1250,11 +1268,12 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     res.forEach((r, i) => {
       const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
       if (i === cur) b.className = 'on';
+      if (r.ikona) { const img = document.createElement('img'); img.src = r.ikona; img.alt = ''; img.className = 'komerce-hled'; b.append(img); }
       const s1 = document.createElement('span'); s1.textContent = r.label; const s2 = document.createElement('small'); s2.textContent = r.kind;
       b.append(s1, s2); b.addEventListener('click', () => pick(r)); li.appendChild(b); ul.appendChild(li);
     });
   }
-  function pick(r) { st('s', ['místo', 'ulice', 'soused'].includes(r.kind) ? r.label : r.kind);   // adresy jen jako druh, ne konkrétní dům
+  function pick(r) { if (r.kind !== 'provozovna') st('s', ['místo', 'ulice', 'soused'].includes(r.kind) ? r.label : r.kind);   // adresy jen jako druh, ne konkrétní dům; provozovny bez nové statistiky
     r.go(); $('q').value = r.label; res = []; cur = -1; renderResults(); }
   $('qClear').addEventListener('click', () => { const q = $('q'); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });   // křížek v poli
   $('q').addEventListener('input', (e) => {
@@ -1262,9 +1281,10 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
     cur = -1;
     if (q.length < 2) { res = []; renderResults(); return; }
     if (!addrLoad) { loadAddr().then(() => addrLoad && e.target.dispatchEvent(new Event('input'))); }   // po chybě znovu nehledat (jinak dokola)
-    const pool = index.filter((r) => shown(r.k)), seenL = new Set();
+    const extra = (window.Izomapa?.searchFns || []).flatMap((fn) => { try { return fn() || []; } catch (err) { console.error(err); return []; } });
+    const pool = [...index, ...extra].filter((r) => shown(r.k)), seenL = new Set();
     const starts = pool.filter((r) => r.n.startsWith(q)), inside = pool.filter((r) => !r.n.startsWith(q) && r.n.includes(q));
-    const order = { 'místo': 0, soused: 0.2, 'zastávka': 0.5, budova: 1, ulice: 2, adresa: 3 };
+    const order = { 'místo': 0, provozovna: 0.1, soused: 0.2, 'zastávka': 0.5, budova: 1, ulice: 2, adresa: 3 };
     res = [...starts, ...inside].filter((r) => !seenL.has(r.kind + r.label) && seenL.add(r.kind + r.label)).sort((a, b) => (a.n.startsWith(q) === b.n.startsWith(q) ? order[a.kind] - order[b.kind] : 0)).slice(0, 8);
     renderResults();
   });
@@ -4043,6 +4063,12 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
       if (typeof env.night === 'number') { state.night = Math.max(0, Math.min(1, env.night)); $('night').value = Math.round(state.night * 100); applyTime(); }
     },
     getUiSlot(slotName = 'sidebar-tabs') { return slotName === 'sidebar-tabs' ? $('pluginTabsSlot') : null; },
+    buildingHooks: [],
+    placeHooks: [],
+    searchFns: [],
+    onBuilding(fn) { if (typeof fn === 'function') this.buildingHooks.push(fn); return () => { const i = this.buildingHooks.indexOf(fn); if (i >= 0) this.buildingHooks.splice(i, 1); }; },
+    onPlace(fn) { if (typeof fn === 'function') this.placeHooks.push(fn); return () => { const i = this.placeHooks.indexOf(fn); if (i >= 0) this.placeHooks.splice(i, 1); }; },
+    searchExtra(fn) { if (typeof fn === 'function') this.searchFns.push(fn); return () => { const i = this.searchFns.indexOf(fn); if (i >= 0) this.searchFns.splice(i, 1); }; },
     loadPlugin: (id) => loadPlugin(id),                 // doplněk s "kdy": "rucne" (nebo dřív, než nastane jeho chvíle)
     // pro hry s vlastním vozidlem (doplněk rallye): data čtverců, kresba schovaná za domy a stromy, čím je bod zakrytý, strom, dům, hranice mapy
     onChunkData(fn) { for (const [k, c] of Object.entries(CH)) if (c.buildings) fn(k, c); onChunk.push(fn); },   // fn(klíč čtverce, data z overlay/<čtverec>.json) pro načtené i budoucí čtverce

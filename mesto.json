@@ -49,7 +49,20 @@
  "doprava": {
   "kraj": "Jihomoravský kraj"
  },
- "sousedi": [
+ "dalsi_zdroje": [
+  {"text": "komerční místa: OpenStreetMap", "url": "https://www.openstreetmap.org/copyright"},
+  {"text": "Overture Maps", "url": "https://overturemaps.org/"},
+  {"text": "veřejné katalogy slavkovak.cz", "url": "https://www.slavkovak.cz/"},
+  "Průvodce Gastrem",
+  {"text": "kavarny.lazenskakava.cz", "url": "https://kavarny.lazenskakava.cz/"},
+  {"text": "Najisto.cz", "url": "https://www.najisto.cz/"},
+  {"text": "Firmy.cz", "url": "https://www.firmy.cz/"},
+  {"text": "Slavkovsko.cz", "url": "https://www.slavkovsko.cz/"},
+  "weby provozoven",
+  "adresy z ČÚZK",
+  "seznam komerčních míst není ověřený registr"
+ ],
+  "sousedi": [
   {
    "nazev": "Rousínov",
    "url": "https://rousinov.skoula.cz/",
