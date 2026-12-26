@@ -33,7 +33,7 @@ assets/hrebeny.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
 # /mesto.json se trackuje: čtverce a texty aktuální mapy Slavkov u Brna
-/mista.json
+# /mista.json se trackuje: příběhy míst této mapy
 /obce/
 
 # vlastní úpravy konkrétního města (ukázky jsou v priklady/)
@@ -49,6 +49,7 @@ assets/doplnky/
 !/assets/dmp_vysky.json
 !/assets/hriste.json
 !/assets/zabaged.json
+!/assets/vanoce.json
 
 # hlášení: hesla serveru. wrangler.jsonc této mapy je veřejný (bez hesel) a patří do repa kvůli CI.
 .dev.vars

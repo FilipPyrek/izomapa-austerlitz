@@ -566,7 +566,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   };
   // ---------- přídavná vrstva čtverců: vánoční výzdoba (assets/vanoce.json), zapnutá podle data od/do ----------
   // varianta v zimě se sněhem, jinak bez (listopad bývá podzimní)
-  const VANOCE = null;
+  const VANOCE = {"od": "11-28", "do": "01-06"};
   const inXmasDates = (d = new Date()) => {
     if (!VANOCE) return false;
     const md = (d.getMonth() + 1) * 100 + d.getDate(), p = (v) => { const [m, dd] = v.split('-').map(Number); return m * 100 + dd; };
@@ -2812,7 +2812,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   })();
   const xmasPts = (() => {
     const pts = Array.isArray(OV.xmas?.[0]) ? [...OV.xmas] : OV.xmas ? [OV.xmas] : [];
-    const s = null;
+    const s = [49.154025, 16.87634];
     if (s && s.length === 2) {
       const x = (s[1] - cam.lon0) * cam.kx, y = (s[0] - cam.lat0) * cam.ky, p = toImg(x, y, gz(x, y));
       if (!pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 5)) pts.push(p);
@@ -2821,7 +2821,7 @@ dialog.help ol.vd-list { margin: 0; padding-left: 22px; } ol.vd-list li { margin
   })();
   // vánoční stromy (mesto.json "vanocni_strom"): strom samotný je ve vrstvě výzdoby (render.html mode=xmas), tady jen blikající světýlka
   // na jeho patrech. Tvar pater musí odpovídat render.html: patro i má spodek 1,2 + 1,75 i m, výšku 3 m a poloměr 3,7 − 0,56 i m.
-  const xmasTrees = ([] || []).map(([lat, lon], n) => {
+  const xmasTrees = ([[49.154025, 16.87634]] || []).map(([lat, lon], n) => {
     const x = (lon - cam.lon0) * cam.kx, y = (lat - cam.lat0) * cam.ky, g = gz(x, y), lights = [];
     for (let i = 0; i < 6; i++) {
       const z0 = 1.2 + i * 1.75, r = 3.7 - i * 0.56;
